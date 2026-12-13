@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RancangNikah — Buku Tamu &amp; Passolo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald': '#0F5132',
+        'champagne-gold': '#C5A059',
+        'rich-maroon': '#7A1C24',
+        'warm-ivory': '#FAF8F5',
+        'whatsapp-green': '#15803D',
+        'light-primary': '#0F5132',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6F0EB',
+        'light-on-primary-container': '#0A3622',
+        'light-secondary': '#775A19',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD7',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#7A1C24',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDEC',
+        'light-on-tertiary-container': '#551E22',
+        'light-surface': '#FAF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2EC',
+        'light-surface-container': '#EFECE4',
+        'light-surface-container-high': '#E8E4DA',
+        'light-on-surface': '#1B1C1A',
+        'light-on-surface-variant': '#4A4E4B',
+        'light-outline': '#737874',
+        'light-outline-variant': '#D5CFC4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Navigation (Exact Shell Parity) -->
+    <aside class="w-full lg:w-64 lg:min-h-[1024px] bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center border border-champagne-gold">
+            <svg class="w-5 h-5 text-champagne-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3L20 12L12 21L4 12L12 3Z"></path>
+            </svg>
+          </div>
+          <div>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary block leading-none">RancangNikah</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Fajar &amp; Aisyah</span>
+          </div>
+        </div>
+
+        <nav aria-label="Menu Dasbor" class="flex flex-col gap-1">
+          <a href="#ringkasan" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Ringkasan</span>
+          </a>
+          <a href="#anggaran" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            <span>Anggaran &amp; Kas</span>
+          </a>
+          <a href="#kalkulator" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">skillet</span>
+            <span>Kalkulator Dapur/Katering</span>
+          </a>
+          <a href="#rundown" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+            <span>Rundown &amp; Teks MC</span>
+          </a>
+          <a href="#undangan" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+            <span>Undangan Cetak &amp; Digital</span>
+          </a>
+          <a href="#passolo" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
+            <span>Buku Tamu / Passolo</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-light-outline-variant hidden lg:block">
+        <div class="p-3.5 rounded-md bg-light-surface-container-low border border-champagne-gold/50 flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary">Konsep: Adat Bugis-Makassar</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Sabtu, 14 Feb 2027</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Upperhills Hall, Makassar</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl">
+
+      <header class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+            Buku Tamu &amp; Pencatatan Passolo
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1">
+            Pantau konfirmasi RSVP tamu undangan dan catat tanda kasih (<em>Passolo</em>) tunai, transfer, maupun kado secara rapi.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest border border-champagne-gold text-light-on-surface font-label hover:bg-light-secondary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Ekspor Rekap Passolo</span>
+          </button>
+          <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-on-primary-container transition-colors duration-state-change shadow-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Catat Tamu / Passolo</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 4 KPI Cards -->
+      <section aria-label="Ringkasan Buku Tamu dan Passolo" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+        <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">RSVP Terkonfirmasi</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">94 / 120</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary">Estimasi 235 tamu hadir</span>
+        </article>
+
+        <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Total Passolo Tunai</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">Rp 28.450.000</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dari 62 amplop tercatat</span>
+        </article>
+
+        <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Passolo Transfer / QRIS</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary tabular-nums">Rp 14.200.000</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dari 24 transaksi digital</span>
+        </article>
+
+        <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Kado / Bingkisan</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">19 Paket</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tercatat dengan nomor stiker</span>
+        </article>
+      </section>
+
+      <!-- Guestbook & Passolo Table -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Semua Tamu (94)</span>
+            <span class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">Keluarga Besar</span>
+            <span class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">Rekan Kerja</span>
+            <span class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">Tamu VIP</span>
+          </div>
+
+          <div class="relative w-full md:w-64">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="search" placeholder="Cari nama tamu..." class="w-full pl-9 pr-3 py-2 rounded border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto border border-light-outline-variant rounded-md">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-label text-label-md">Nama Tamu / Rombongan</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-label text-label-md">Kategori</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-label text-label-md">Status</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-label text-label-md">Jenis Passolo</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant text-right"><span class="font-label text-label-md">Nominal / Catatan</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr class="hover:bg-light-surface-container-low/50">
+                <td class="px-4 py-3.5 font-medium text-light-on-surface">H. Andi Mappanyukki &amp; Keluarga</td>
+                <td class="px-4 py-3.5 text-light-on-surface-variant">Keluarga Besar (Bone)</td>
+                <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Hadir (4 Org)</span></td>
+                <td class="px-4 py-3.5 text-light-on-surface-variant">Tunai (Amplop #014)</td>
+                <td class="px-4 py-3.5 text-right tabular-nums text-light-primary font-semibold">Rp 2.000.000</td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low/50">
+                <td class="px-4 py-3.5 font-medium text-light-on-surface">Drs. H. Syamsuddin, M.Si.</td>
+                <td class="px-4 py-3.5 text-light-on-surface-variant">Tamu VIP</td>
+                <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Hadir (2 Org)</span></td>
+                <td class="px-4 py-3.5 text-light-on-surface-variant">Transfer QRIS</td>
+                <td class="px-4 py-3.5 text-right tabular-nums text-light-primary font-semibold">Rp 1.500.000</td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low/50">
+                <td class="px-4 py-3.5 font-medium text-light-on-surface">Tim Engineering PT Makassar Digital</td>
+                <td class="px-4 py-3.5 text-light-on-surface-variant">Rekan Kerja</td>
+                <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Konfirmasi</span></td>
+                <td class="px-4 py-3.5 text-light-on-surface-variant">Kado (#K-09)</td>
+                <td class="px-4 py-3.5 text-right text-light-on-surface-variant">Peralatan Dapur</td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low/50">
+                <td class="px-4 py-3.5 font-medium text-light-on-surface">Hj. Nurhayati &amp; Ibu-ibu Majelis</td>
+                <td class="px-4 py-3.5 text-light-on-surface-variant">Keluarga Besar (Gowa)</td>
+                <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Hadir (6 Org)</span></td>
+                <td class="px-4 py-3.5 text-light-on-surface-variant">Tunai (Amplop #015)</td>
+                <td class="px-4 py-3.5 text-right tabular-nums text-light-primary font-semibold">Rp 1.000.000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
