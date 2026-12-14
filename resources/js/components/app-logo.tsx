@@ -1,20 +1,21 @@
-import { usePage } from '@inertiajs/react';
-
-import AppLogoIcon from '@/components/app-logo-icon';
-
 export default function AppLogo() {
-    const { name } = usePage().props;
-
     return (
-        <>
-            <div className="flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-                <AppLogoIcon className="size-5 fill-current text-white dark:text-black" />
-            </div>
-            <div className="ml-1 grid flex-1 text-left text-sm">
-                <span className="mb-0.5 truncate leading-tight font-semibold">
-                    {name}
-                </span>
-            </div>
-        </>
+        <div className="flex w-full items-center">
+            <img
+                src="/images/logo/logo-light.png"
+                alt="RancangNikah"
+                className="h-8 w-auto max-w-full object-contain group-data-[collapsible=icon]:hidden dark:hidden"
+            />
+            <img
+                src="/images/logo/logo-dark.png"
+                alt="RancangNikah"
+                className="hidden h-8 w-auto max-w-full object-contain group-data-[collapsible=icon]:hidden dark:block"
+            />
+            <img
+                src="/images/logo/favicon-dark.png"
+                alt="RancangNikah"
+                className="hidden size-7 object-contain group-data-[collapsible=icon]:block"
+            />
+        </div>
     );
 }

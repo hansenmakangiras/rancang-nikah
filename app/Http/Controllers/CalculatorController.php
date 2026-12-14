@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\CulturalPreset;
 use App\Services\PortionCalculatorService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
@@ -37,7 +38,7 @@ class CalculatorController extends Controller
         ]);
     }
 
-    public function calculate(Request $request)
+    public function calculate(Request $request): JsonResponse
     {
         $validated = $request->validate([
             'cultural_preset_id' => ['required', Rule::exists('cultural_presets', 'id')->where('is_active', true)],

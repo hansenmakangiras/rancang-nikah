@@ -1,610 +1,1560 @@
-<!DOCTYPE html><html lang="id"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RancangNikah — Rencanakan Pernikahan Adat &amp; Modern Tanpa Pusing Hitung Ulang</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'deep-emerald': '#0F5132',
-        'champagne-gold': '#C5A059',
-        'rich-maroon': '#7A1C24',
-        'warm-ivory': '#FAF8F5',
-        'whatsapp-green': '#15803D',
-        'light-primary': '#0F5132',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#E6F0EB',
-        'light-on-primary-container': '#0A3622',
-        'light-secondary': '#775A19',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FFEFD7',
-        'light-on-secondary-container': '#412D00',
-        'light-tertiary': '#7A1C24',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#FFEDEC',
-        'light-on-tertiary-container': '#551E22',
-        'light-surface': '#FAF8F5',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F5F2EC',
-        'light-surface-container': '#EFECE4',
-        'light-surface-container-high': '#E8E4DA',
-        'light-on-surface': '#1B1C1A',
-        'light-on-surface-variant': '#4A4E4B',
-        'light-outline': '#737874',
-        'light-outline-variant': '#D5CFC4',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-success': '#15803D',
-        'light-on-success': '#FFFFFF',
-        'light-success-container': '#DCFCE7',
-        'light-on-success-container': '#14532D',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '64px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Playfair Display"', 'sans-serif'],
-        'headline': ['"Playfair Display"', 'sans-serif'],
-        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'mono': ['"JetBrains Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
-        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '240ms',
-        'surface-exit': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
-      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-    .lipak-sabbe-bg {
-      background-image:
-        repeating-linear-gradient(45deg, rgba(197, 160, 89, 0.05) 0px, rgba(197, 160, 89, 0.05) 1px, transparent 1px, transparent 16px),
-        repeating-linear-gradient(-45deg, rgba(15, 81, 50, 0.035) 0px, rgba(15, 81, 50, 0.035) 1px, transparent 1px, transparent 16px);
-    }
-  </style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>
+            RancangNikah — Rencanakan Pernikahan Adat &amp; Modern Tanpa Pusing
+            Hitung Ulang
+        </title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script
+            id="tailwind-config"
+            data-stitch-original-src="ca8a528c75f0a257===../../tailwind.config.js"
+        >
+            /** @type {import('tailwindcss').Config} */
+            globalThis.tailwind = globalThis.tailwind || {};
+            globalThis.tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        colors: {
+                            'deep-emerald': '#0F5132',
+                            'champagne-gold': '#C5A059',
+                            'rich-maroon': '#7A1C24',
+                            'warm-ivory': '#FAF8F5',
+                            'whatsapp-green': '#15803D',
+                            'light-primary': '#0F5132',
+                            'light-on-primary': '#FFFFFF',
+                            'light-primary-container': '#E6F0EB',
+                            'light-on-primary-container': '#0A3622',
+                            'light-secondary': '#775A19',
+                            'light-on-secondary': '#FFFFFF',
+                            'light-secondary-container': '#FFEFD7',
+                            'light-on-secondary-container': '#412D00',
+                            'light-tertiary': '#7A1C24',
+                            'light-on-tertiary': '#FFFFFF',
+                            'light-tertiary-container': '#FFEDEC',
+                            'light-on-tertiary-container': '#551E22',
+                            'light-surface': '#FAF8F5',
+                            'light-surface-container-lowest': '#FFFFFF',
+                            'light-surface-container-low': '#F5F2EC',
+                            'light-surface-container': '#EFECE4',
+                            'light-surface-container-high': '#E8E4DA',
+                            'light-on-surface': '#1B1C1A',
+                            'light-on-surface-variant': '#4A4E4B',
+                            'light-outline': '#737874',
+                            'light-outline-variant': '#D5CFC4',
+                            'light-error': '#BA1A1A',
+                            'light-on-error': '#FFFFFF',
+                            'light-error-container': '#FFDAD6',
+                            'light-on-error-container': '#93000A',
+                            'light-success': '#15803D',
+                            'light-on-success': '#FFFFFF',
+                            'light-success-container': '#DCFCE7',
+                            'light-on-success-container': '#14532D',
+                        },
+                        borderRadius: {
+                            sm: '6px',
+                            DEFAULT: '8px',
+                            md: '12px',
+                            lg: '16px',
+                            xl: '24px',
+                            full: '9999px',
+                        },
+                        spacing: {
+                            'gutter-xs': '4px',
+                            'gutter-sm': '8px',
+                            'gutter-md': '16px',
+                            'gutter-lg': '24px',
+                            'gutter-xl': '32px',
+                            section: '64px',
+                            'page-margin': '24px',
+                        },
+                        fontFamily: {
+                            display: ['"Playfair Display"', 'sans-serif'],
+                            headline: ['"Playfair Display"', 'sans-serif'],
+                            title: ['"Plus Jakarta Sans"', 'sans-serif'],
+                            body: ['"Plus Jakarta Sans"', 'sans-serif'],
+                            label: ['"Plus Jakarta Sans"', 'sans-serif'],
+                            mono: ['"JetBrains Mono"', 'monospace'],
+                        },
+                        fontSize: {
+                            'display-lg': [
+                                '48px',
+                                {
+                                    lineHeight: '56px',
+                                    letterSpacing: '-0.5px',
+                                    fontWeight: '700',
+                                },
+                            ],
+                            'display-lg-mobile': [
+                                '32px',
+                                {
+                                    lineHeight: '40px',
+                                    letterSpacing: '-0.25px',
+                                    fontWeight: '700',
+                                },
+                            ],
+                            'display-md': [
+                                '36px',
+                                {
+                                    lineHeight: '44px',
+                                    letterSpacing: '-0.25px',
+                                    fontWeight: '700',
+                                },
+                            ],
+                            'display-md-mobile': [
+                                '28px',
+                                {
+                                    lineHeight: '36px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '700',
+                                },
+                            ],
+                            'headline-lg': [
+                                '34px',
+                                {
+                                    lineHeight: '42px',
+                                    letterSpacing: '-0.25px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'headline-lg-mobile': [
+                                '24px',
+                                {
+                                    lineHeight: '32px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'headline-md': [
+                                '24px',
+                                {
+                                    lineHeight: '32px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'headline-sm': [
+                                '20px',
+                                {
+                                    lineHeight: '28px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'title-lg': [
+                                '18px',
+                                {
+                                    lineHeight: '26px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'title-md': [
+                                '16px',
+                                {
+                                    lineHeight: '24px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'title-sm': [
+                                '14px',
+                                {
+                                    lineHeight: '20px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'body-lg': [
+                                '16px',
+                                {
+                                    lineHeight: '26px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '400',
+                                },
+                            ],
+                            'body-md': [
+                                '14px',
+                                {
+                                    lineHeight: '22px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '400',
+                                },
+                            ],
+                            'body-sm': [
+                                '12px',
+                                {
+                                    lineHeight: '18px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '400',
+                                },
+                            ],
+                            'label-lg': [
+                                '14px',
+                                {
+                                    lineHeight: '20px',
+                                    letterSpacing: '0.1px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'label-md': [
+                                '12px',
+                                {
+                                    lineHeight: '16px',
+                                    letterSpacing: '0.25px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'label-sm': [
+                                '11px',
+                                {
+                                    lineHeight: '16px',
+                                    letterSpacing: '0.25px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'mono-sm': [
+                                '12px',
+                                {
+                                    lineHeight: '18px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '500',
+                                },
+                            ],
+                        },
+                        transitionDuration: {
+                            'state-change': '150ms',
+                            'surface-enter': '240ms',
+                            'surface-exit': '150ms',
+                        },
+                        transitionDelay: {
+                            'state-change': '0ms',
+                            'surface-enter': '0ms',
+                            'surface-exit': '0ms',
+                        },
+                        transitionTimingFunction: {
+                            'state-change': 'ease-out',
+                            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                        },
+                    },
+                },
+            };
+            if (typeof module !== 'undefined')
+                module.exports = globalThis.tailwind.config;
+        </script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+            rel="stylesheet"
+        />
+        <style>
+            .material-symbols-outlined,
+            .material-symbols-rounded,
+            .material-symbols-sharp,
+            .material-icons {
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                line-height: 1 !important;
+                box-sizing: content-box;
+                overflow: hidden;
+                white-space: nowrap;
+                direction: ltr;
+                vertical-align: middle;
+            }
+            [hidden] {
+                display: none !important;
+            }
+            .lipak-sabbe-bg {
+                background-image:
+                    repeating-linear-gradient(
+                        45deg,
+                        rgba(197, 160, 89, 0.05) 0px,
+                        rgba(197, 160, 89, 0.05) 1px,
+                        transparent 1px,
+                        transparent 16px
+                    ),
+                    repeating-linear-gradient(
+                        -45deg,
+                        rgba(15, 81, 50, 0.035) 0px,
+                        rgba(15, 81, 50, 0.035) 1px,
+                        transparent 1px,
+                        transparent 16px
+                    );
+            }
+        </style>
+    </head>
+    <body class="bg-light-surface text-light-on-surface font-body antialiased">
+        <div class="flex min-h-screen flex-col">
+            <!-- Navbar -->
+            <header
+                class="bg-light-surface/95 border-light-outline-variant sticky top-0 z-30 border-b"
+            >
+                <div
+                    class="px-gutter-lg gap-gutter-md mx-auto flex max-w-7xl items-center justify-between py-4"
+                >
+                    <a
+                        href="#"
+                        class="gap-gutter-sm focus-visible:ring-champagne-gold flex items-center rounded-sm focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                        <div
+                            class="bg-light-primary border-champagne-gold flex h-9 w-9 items-center justify-center rounded-md border"
+                        >
+                            <svg
+                                class="text-champagne-gold h-5 w-5"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 3L20 12L12 21L4 12L12 3Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </div>
+                        <span
+                            data-design-text-token="headline-sm"
+                            class="font-headline text-headline-sm text-light-primary tracking-tight"
+                            >RancangNikah</span
+                        >
+                    </a>
 
-    <!-- Navbar -->
-    <header class="sticky top-0 z-30 bg-light-surface/95 border-b border-light-outline-variant">
-      <div class="max-w-7xl mx-auto px-gutter-lg py-4 flex items-center justify-between gap-gutter-md">
-        <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded-sm">
-          <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center border border-champagne-gold">
-            <svg class="w-5 h-5 text-champagne-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M12 3L20 12L12 21L4 12L12 3Z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-          </div>
-          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary tracking-tight">RancangNikah</span>
-        </a>
+                    <nav
+                        aria-label="Navigasi Utama"
+                        class="gap-gutter-xl hidden items-center md:flex"
+                    >
+                        <a
+                            href="#fitur"
+                            class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary duration-state-change transition-colors"
+                            >Fitur Utama</a
+                        >
+                        <a
+                            href="#konsep"
+                            class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary duration-state-change transition-colors"
+                            >Kalkulator Gratis</a
+                        >
+                        <a
+                            href="#fitur"
+                            class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary duration-state-change transition-colors"
+                            >Template Undangan</a
+                        >
+                        <a
+                            href="#harga"
+                            class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary duration-state-change transition-colors"
+                            >Harga</a
+                        >
+                    </nav>
 
-        <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-gutter-xl">
-          <a href="#fitur" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Fitur Utama</a>
-          <a href="#konsep" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Kalkulator Gratis</a>
-          <a href="#fitur" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Template Undangan</a>
-          <a href="#harga" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Harga</a>
-        </nav>
-
-        <div class="flex items-center gap-gutter-sm">
-          <a href="#masuk" class="px-4 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">Masuk</a>
-          <a href="#mulai" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-on-primary-container transition-colors duration-state-change shadow-sm">
-            <span data-design-text-token="label-lg" class="text-label-lg">Mulai Rencanakan Gratis</span>
-          </a>
-        </div>
-      </div>
-    </header>
-
-    <main class="flex-1">
-      <!-- Hero Section -->
-      <section class="lipak-sabbe-bg border-b border-light-outline-variant">
-        <div class="max-w-7xl mx-auto px-gutter-lg py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
-            <div class="inline-flex self-start items-center gap-2 px-3 py-1.5 rounded-full bg-light-tertiary-container border border-champagne-gold/40">
-              <span class="material-symbols-outlined text-light-on-tertiary-container text-[16px]" aria-hidden="true">auto_awesome</span>
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-tertiary-container">Mendukung Adat Bugis-Makassar &amp; Pernikahan Modern</span>
-            </div>
-
-            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
-              Rencanakan Pernikahan Adat &amp; Modern Tanpa Pusing Hitung Ulang
-            </h1>
-
-            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
-              Cukup masukkan jumlah tamu dan konsep acara satu kali. RancangNikah otomatis menghitung kebutuhan belanja dapur (<em>Saro</em>) atau porsi katering, menyusun rundown lengkap dengan teks MC, hingga mencetak undangan PDF 2-up siap potong dan undangan digital.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
-              <a href="#konsep" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-on-primary-container transition-colors duration-state-change shadow-sm">
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calculate</span>
-                <span data-design-text-token="label-lg" class="text-label-lg">Coba Kalkulator Porsi Gratis</span>
-              </a>
-              <a href="#fitur" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-light-surface-container-lowest border border-champagne-gold text-light-on-surface font-label hover:bg-light-secondary-container transition-colors duration-state-change">
-                <span data-design-text-token="label-lg" class="text-label-lg">Lihat Demo Fitur</span>
-              </a>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-gutter-lg pt-2 text-light-on-surface-variant">
-              <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-light-primary text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm">Takaran Pasar Akurat (kg &amp; ekor)</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-light-primary text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm">Siap Cetak A4 2-Up + QR Maps</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Hero Dashboard UI Preview Mockup -->
-          <div class="lg:col-span-6">
-            <div class="bg-light-surface-container-lowest border border-champagne-gold rounded-lg p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
-              <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
-                <div class="flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-light-tertiary"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-champagne-gold"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-light-primary"></span>
-                  <span data-design-text-token="label-md" class="ml-2 font-label text-label-md text-light-on-surface-variant">Pratinjau Dasbor — Andi Fajar &amp; Sitti Aisyah</span>
+                    <div class="gap-gutter-sm flex items-center">
+                        <a
+                            href="#masuk"
+                            class="font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low duration-state-change rounded px-4 py-2 transition-colors"
+                            >Masuk</a
+                        >
+                        <a
+                            href="#mulai"
+                            data-component-id="button-primary"
+                            data-component-type="button"
+                            data-component-variant="primary"
+                            class="bg-light-primary text-light-on-primary font-label hover:bg-light-on-primary-container duration-state-change inline-flex items-center justify-center rounded px-5 py-2.5 shadow-sm transition-colors"
+                        >
+                            <span
+                                data-design-text-token="label-lg"
+                                class="text-label-lg"
+                                >Mulai Rencanakan Gratis</span
+                            >
+                        </a>
+                    </div>
                 </div>
-                <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Adat Bugis-Makassar</span>
-              </div>
+            </header>
 
-              <!-- Mini Budget & Portion Row -->
-              <div class="grid grid-cols-2 gap-gutter-md">
-                <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Anggaran (Dui Menre &amp; Pesta)</span>
-                  <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary tabular-nums mt-1">Rp 145.500.000</p>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Teralokasi 82% aman</p>
+            <main class="flex-1">
+                <!-- Hero Section -->
+                <section
+                    class="lipak-sabbe-bg border-light-outline-variant border-b"
+                >
+                    <div
+                        class="px-gutter-lg gap-gutter-xl mx-auto grid max-w-7xl grid-cols-1 items-center py-16 lg:grid-cols-12 lg:py-20"
+                    >
+                        <div class="gap-gutter-lg flex flex-col lg:col-span-6">
+                            <div
+                                class="bg-light-tertiary-container border-champagne-gold/40 inline-flex items-center gap-2 self-start rounded-full border px-3 py-1.5"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-light-on-tertiary-container text-[16px]"
+                                    aria-hidden="true"
+                                    >auto_awesome</span
+                                >
+                                <span
+                                    data-design-text-token="label-md"
+                                    class="font-label text-label-md text-light-on-tertiary-container"
+                                    >Mendukung Adat Bugis-Makassar &amp;
+                                    Pernikahan Modern</span
+                                >
+                            </div>
+
+                            <h1
+                                data-design-text-token="display-lg"
+                                class="text-display-lg-mobile lg:text-display-lg text-light-on-surface font-display text-balance"
+                            >
+                                Rencanakan Pernikahan Adat &amp; Modern Tanpa
+                                Pusing Hitung Ulang
+                            </h1>
+
+                            <p
+                                data-design-text-token="body-lg"
+                                class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty"
+                            >
+                                Cukup masukkan jumlah tamu dan konsep acara satu
+                                kali. RancangNikah otomatis menghitung kebutuhan
+                                belanja dapur (<em>Saro</em>) atau porsi
+                                katering, menyusun rundown lengkap dengan teks
+                                MC, hingga mencetak undangan PDF 2-up siap
+                                potong dan undangan digital.
+                            </p>
+
+                            <div
+                                class="gap-gutter-md flex flex-wrap items-center pt-2"
+                            >
+                                <a
+                                    href="#konsep"
+                                    data-component-id="button-with-icon"
+                                    data-component-type="button"
+                                    data-component-variant="with-icon"
+                                    class="bg-light-primary text-light-on-primary font-label hover:bg-light-on-primary-container duration-state-change inline-flex items-center justify-center gap-2 rounded px-6 py-3.5 shadow-sm transition-colors"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        aria-hidden="true"
+                                        >calculate</span
+                                    >
+                                    <span
+                                        data-design-text-token="label-lg"
+                                        class="text-label-lg"
+                                        >Coba Kalkulator Porsi Gratis</span
+                                    >
+                                </a>
+                                <a
+                                    href="#fitur"
+                                    data-component-id="button-secondary"
+                                    data-component-type="button"
+                                    data-component-variant="secondary"
+                                    class="bg-light-surface-container-lowest border-champagne-gold text-light-on-surface font-label hover:bg-light-secondary-container duration-state-change inline-flex items-center justify-center gap-2 rounded border px-5 py-3.5 transition-colors"
+                                >
+                                    <span
+                                        data-design-text-token="label-lg"
+                                        class="text-label-lg"
+                                        >Lihat Demo Fitur</span
+                                    >
+                                </a>
+                            </div>
+
+                            <div
+                                class="gap-gutter-lg text-light-on-surface-variant flex flex-wrap items-center pt-2"
+                            >
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="material-symbols-outlined text-light-primary text-[18px]"
+                                        style="font-variation-settings: &#39;FILL&#39; 1;"
+                                        aria-hidden="true"
+                                        >verified</span
+                                    >
+                                    <span
+                                        data-design-text-token="body-sm"
+                                        class="font-body text-body-sm"
+                                        >Takaran Pasar Akurat (kg &amp;
+                                        ekor)</span
+                                    >
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="material-symbols-outlined text-light-primary text-[18px]"
+                                        style="font-variation-settings: &#39;FILL&#39; 1;"
+                                        aria-hidden="true"
+                                        >verified</span
+                                    >
+                                    <span
+                                        data-design-text-token="body-sm"
+                                        class="font-body text-body-sm"
+                                        >Siap Cetak A4 2-Up + QR Maps</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hero Dashboard UI Preview Mockup -->
+                        <div class="lg:col-span-6">
+                            <div
+                                class="bg-light-surface-container-lowest border-champagne-gold p-gutter-lg gap-gutter-md flex flex-col rounded-lg border shadow-lg"
+                            >
+                                <div
+                                    class="border-light-outline-variant flex items-center justify-between border-b pb-3"
+                                >
+                                    <div class="flex items-center gap-2">
+                                        <span
+                                            class="bg-light-tertiary h-2.5 w-2.5 rounded-full"
+                                        ></span>
+                                        <span
+                                            class="bg-champagne-gold h-2.5 w-2.5 rounded-full"
+                                        ></span>
+                                        <span
+                                            class="bg-light-primary h-2.5 w-2.5 rounded-full"
+                                        ></span>
+                                        <span
+                                            data-design-text-token="label-md"
+                                            class="font-label text-label-md text-light-on-surface-variant ml-2"
+                                            >Pratinjau Dasbor — Andi Fajar &amp;
+                                            Sitti Aisyah</span
+                                        >
+                                    </div>
+                                    <span
+                                        data-design-text-token="label-sm"
+                                        class="bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm rounded-full px-2.5 py-1"
+                                        >Adat Bugis-Makassar</span
+                                    >
+                                </div>
+
+                                <!-- Mini Budget & Portion Row -->
+                                <div class="gap-gutter-md grid grid-cols-2">
+                                    <div
+                                        class="bg-light-surface-container-low border-light-outline-variant rounded-md border p-4"
+                                    >
+                                        <span
+                                            data-design-text-token="label-sm"
+                                            class="font-label text-label-sm text-light-on-surface-variant"
+                                            >Anggaran (Dui Menre &amp;
+                                            Pesta)</span
+                                        >
+                                        <p
+                                            data-design-text-token="headline-sm"
+                                            class="font-headline text-headline-sm text-light-primary mt-1 tabular-nums"
+                                        >
+                                            Rp 145.500.000
+                                        </p>
+                                        <p
+                                            data-design-text-token="body-sm"
+                                            class="font-body text-body-sm text-light-on-surface-variant mt-0.5"
+                                        >
+                                            Teralokasi 82% aman
+                                        </p>
+                                    </div>
+                                    <div
+                                        class="bg-light-surface-container-low border-light-outline-variant rounded-md border p-4"
+                                    >
+                                        <span
+                                            data-design-text-token="label-sm"
+                                            class="font-label text-label-sm text-light-on-surface-variant"
+                                            >Target Porsi Dapur</span
+                                        >
+                                        <p
+                                            data-design-text-token="headline-sm"
+                                            class="font-headline text-headline-sm text-light-on-surface mt-1 tabular-nums"
+                                        >
+                                            300 Porsi
+                                        </p>
+                                        <p
+                                            data-design-text-token="body-sm"
+                                            class="font-body text-body-sm text-light-on-surface-variant mt-0.5"
+                                        >
+                                            Dari 120 undangan (× 2,5)
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Kitchen Shopping List Card -->
+                                <div
+                                    class="border-light-outline-variant overflow-hidden rounded-md border"
+                                >
+                                    <div
+                                        class="bg-light-primary text-light-on-primary flex items-center justify-between px-4 py-2.5"
+                                    >
+                                        <span
+                                            data-design-text-token="label-md"
+                                            class="font-label text-label-md"
+                                            >Daftar Belanja Dapur (Saro) —
+                                            Otomatis</span
+                                        >
+                                        <span
+                                            data-design-text-token="label-sm"
+                                            class="font-label text-label-sm bg-light-on-primary/15 rounded px-2 py-0.5"
+                                            >Siap Belanja H-1</span
+                                        >
+                                    </div>
+                                    <div
+                                        class="divide-light-outline-variant bg-light-surface-container-lowest divide-y"
+                                    >
+                                        <div
+                                            class="flex items-center justify-between px-4 py-3"
+                                        >
+                                            <div>
+                                                <p
+                                                    data-design-text-token="title-sm"
+                                                    class="font-title text-title-sm text-light-on-surface"
+                                                >
+                                                    Daging Sapi (Toppalada)
+                                                </p>
+                                                <p
+                                                    data-design-text-token="body-sm"
+                                                    class="font-body text-body-sm text-light-on-surface-variant"
+                                                >
+                                                    Menu utama 300 porsi
+                                                </p>
+                                            </div>
+                                            <div
+                                                class="text-right tabular-nums"
+                                            >
+                                                <p
+                                                    data-design-text-token="title-sm"
+                                                    class="font-title text-title-sm text-light-on-surface"
+                                                >
+                                                    18 kg
+                                                </p>
+                                                <p
+                                                    data-design-text-token="body-sm"
+                                                    class="font-body text-body-sm text-light-primary font-semibold"
+                                                >
+                                                    Rp 2.520.000
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="flex items-center justify-between px-4 py-3"
+                                        >
+                                            <div>
+                                                <p
+                                                    data-design-text-token="title-sm"
+                                                    class="font-title text-title-sm text-light-on-surface"
+                                                >
+                                                    Ayam Kampung (Nasu Likku)
+                                                </p>
+                                                <p
+                                                    data-design-text-token="body-sm"
+                                                    class="font-body text-body-sm text-light-on-surface-variant"
+                                                >
+                                                    Potong 12 per ekor
+                                                </p>
+                                            </div>
+                                            <div
+                                                class="text-right tabular-nums"
+                                            >
+                                                <p
+                                                    data-design-text-token="title-sm"
+                                                    class="font-title text-title-sm text-light-on-surface"
+                                                >
+                                                    25 ekor
+                                                </p>
+                                                <p
+                                                    data-design-text-token="body-sm"
+                                                    class="font-body text-body-sm text-light-primary font-semibold"
+                                                >
+                                                    Rp 1.625.000
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="flex items-center justify-between px-4 py-3"
+                                        >
+                                            <div>
+                                                <p
+                                                    data-design-text-token="title-sm"
+                                                    class="font-title text-title-sm text-light-on-surface"
+                                                >
+                                                    Beras Ketan &amp; Gula Merah
+                                                    (Kue Bosara)
+                                                </p>
+                                                <p
+                                                    data-design-text-token="body-sm"
+                                                    class="font-body text-body-sm text-light-on-surface-variant"
+                                                >
+                                                    120 bosara meja tamu
+                                                </p>
+                                            </div>
+                                            <div
+                                                class="text-right tabular-nums"
+                                            >
+                                                <p
+                                                    data-design-text-token="title-sm"
+                                                    class="font-title text-title-sm text-light-on-surface"
+                                                >
+                                                    5 kg
+                                                </p>
+                                                <p
+                                                    data-design-text-token="body-sm"
+                                                    class="font-body text-body-sm text-light-primary font-semibold"
+                                                >
+                                                    Rp 145.000
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Interactive Feature Highlight (3 Pillars) -->
+                <section
+                    id="fitur"
+                    class="px-gutter-lg mx-auto max-w-7xl py-16 lg:py-20"
+                >
+                    <div class="mb-12 max-w-2xl">
+                        <h2
+                            data-design-text-token="display-md"
+                            class="text-display-md-mobile lg:text-display-md text-light-on-surface font-display text-balance"
+                        >
+                            Satu Input, Tiga Pilar Persiapan Pernikahan Otomatis
+                        </h2>
+                        <p
+                            data-design-text-token="body-lg"
+                            class="font-body text-body-lg text-light-on-surface-variant mt-3 text-pretty"
+                        >
+                            Dirancang khusus untuk kebutuhan dapur gotong
+                            royong, tata cara adat, hingga undangan cetak hemat
+                            kertas.
+                        </p>
+                    </div>
+
+                    <div
+                        class="gap-gutter-lg grid grid-cols-1 items-stretch md:grid-cols-3"
+                    >
+                        <!-- Pillar 1 -->
+                        <article
+                            data-component-id="card-elevated"
+                            data-component-type="card"
+                            data-component-variant="elevated"
+                            class="bg-light-surface-container-lowest border-light-outline-variant p-gutter-lg gap-gutter-md flex h-full flex-col rounded-lg border shadow-sm"
+                        >
+                            <div
+                                class="bg-light-primary-container text-light-primary flex h-12 w-12 items-center justify-center rounded-md"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[26px]"
+                                    aria-hidden="true"
+                                    >skillet</span
+                                >
+                            </div>
+                            <h3
+                                data-design-text-token="headline-sm"
+                                class="font-headline text-headline-sm text-light-on-surface"
+                            >
+                                Kalkulator Dapur (Saro) &amp; Katering
+                            </h3>
+                            <p
+                                data-design-text-token="body-md"
+                                class="font-body text-body-md text-light-on-surface-variant flex-1"
+                            >
+                                Hitung otomatis bahan pasar (kg daging, ekor
+                                ayam, bumbu) untuk 300+ tamu masak sendiri, atau
+                                bagi rasio prasmanan dan gubukan katering
+                                gedung.
+                            </p>
+                            <div
+                                class="border-light-outline-variant text-light-primary flex items-center justify-between border-t pt-2"
+                            >
+                                <span
+                                    data-design-text-token="label-md"
+                                    class="font-label text-label-md"
+                                    >Ekspor PDF &amp; WhatsApp Panitia</span
+                                >
+                                <span
+                                    class="material-symbols-outlined text-[18px]"
+                                    aria-hidden="true"
+                                    >arrow_forward</span
+                                >
+                            </div>
+                        </article>
+
+                        <!-- Pillar 2 -->
+                        <article
+                            data-component-id="card-elevated"
+                            data-component-type="card"
+                            data-component-variant="elevated"
+                            class="bg-light-surface-container-lowest border-light-outline-variant p-gutter-lg gap-gutter-md flex h-full flex-col rounded-lg border shadow-sm"
+                        >
+                            <div
+                                class="bg-light-tertiary-container text-light-on-tertiary-container flex h-12 w-12 items-center justify-center rounded-md"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[26px]"
+                                    aria-hidden="true"
+                                    >event_note</span
+                                >
+                            </div>
+                            <h3
+                                data-design-text-token="headline-sm"
+                                class="font-headline text-headline-sm text-light-on-surface"
+                            >
+                                Generator Rundown &amp; Teks MC Otomatis
+                            </h3>
+                            <p
+                                data-design-text-token="body-md"
+                                class="font-body text-body-md text-light-on-surface-variant flex-1"
+                            >
+                                Alur acara siap pakai lengkap dengan naskah MC
+                                untuk <em>Mappettu Ada</em>, <em>Mappacci</em>,
+                                Akad Nikah, Resepsi Adat, hingga resepsi
+                                Nasional Modern.
+                            </p>
+                            <div
+                                class="border-light-outline-variant text-light-tertiary flex items-center justify-between border-t pt-2"
+                            >
+                                <span
+                                    data-design-text-token="label-md"
+                                    class="font-label text-label-md"
+                                    >Susunan Jam &amp; Naskah Adat</span
+                                >
+                                <span
+                                    class="material-symbols-outlined text-[18px]"
+                                    aria-hidden="true"
+                                    >arrow_forward</span
+                                >
+                            </div>
+                        </article>
+
+                        <!-- Pillar 3 -->
+                        <article
+                            data-component-id="card-elevated"
+                            data-component-type="card"
+                            data-component-variant="elevated"
+                            class="bg-light-surface-container-lowest border-light-outline-variant p-gutter-lg gap-gutter-md flex h-full flex-col rounded-lg border shadow-sm"
+                        >
+                            <div
+                                class="bg-light-secondary-container text-light-on-secondary-container flex h-12 w-12 items-center justify-center rounded-md"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[26px]"
+                                    aria-hidden="true"
+                                    >qr_code_2</span
+                                >
+                            </div>
+                            <h3
+                                data-design-text-token="headline-sm"
+                                class="font-headline text-headline-sm text-light-on-surface"
+                            >
+                                Undangan Cetak Siap Print (PDF) &amp; Digital
+                            </h3>
+                            <p
+                                data-design-text-token="body-md"
+                                class="font-body text-body-md text-light-on-surface-variant flex-1"
+                            >
+                                Tata letak cetak 2-up dalam 1 lembar A4 (300
+                                DPI) lengkap dengan garis potong dan QR Maps
+                                lokasi, plus tautan undangan web ramah ponsel.
+                            </p>
+                            <div
+                                class="border-light-outline-variant text-light-secondary flex items-center justify-between border-t pt-2"
+                            >
+                                <span
+                                    data-design-text-token="label-md"
+                                    class="font-label text-label-md"
+                                    >Hemat Kertas &amp; Revisi Tanpa Batas</span
+                                >
+                                <span
+                                    class="material-symbols-outlined text-[18px]"
+                                    aria-hidden="true"
+                                    >arrow_forward</span
+                                >
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Concept Switcher Preview -->
+                <section
+                    id="konsep"
+                    class="bg-light-surface-container-low border-light-outline-variant border-y py-16"
+                >
+                    <div class="px-gutter-lg mx-auto max-w-7xl">
+                        <div
+                            class="gap-gutter-lg mb-10 flex flex-col justify-between lg:flex-row lg:items-end"
+                        >
+                            <div>
+                                <h2
+                                    data-design-text-token="display-md"
+                                    class="text-display-md-mobile lg:text-display-md text-light-on-surface font-display"
+                                >
+                                    Menyesuaikan Konsep Pernikahan Anda
+                                </h2>
+                                <p
+                                    data-design-text-token="body-lg"
+                                    class="font-body text-body-lg text-light-on-surface-variant mt-2 max-w-prose"
+                                >
+                                    Pilih konsep acara untuk melihat bagaimana
+                                    RancangNikah menyesuaikan pos anggaran, menu
+                                    konsumsi, dan susunan rundown.
+                                </p>
+                            </div>
+
+                            <!-- Interactive Concept Tabs -->
+                            <div
+                                role="tablist"
+                                aria-label="Pilihan Konsep Pernikahan"
+                                class="bg-light-surface-container-lowest border-light-outline-variant inline-flex flex-wrap gap-1 rounded-md border p-1.5"
+                            >
+                                <button
+                                    role="tab"
+                                    type="button"
+                                    data-concept-tab="adat"
+                                    aria-selected="true"
+                                    class="concept-tab bg-light-primary text-light-on-primary font-label text-label-lg duration-state-change rounded-sm px-4 py-2.5 transition-colors"
+                                >
+                                    Adat Bugis-Makassar
+                                </button>
+                                <button
+                                    role="tab"
+                                    type="button"
+                                    data-concept-tab="modern"
+                                    aria-selected="false"
+                                    class="concept-tab text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg duration-state-change rounded-sm px-4 py-2.5 transition-colors"
+                                >
+                                    Modern / Nasional
+                                </button>
+                                <button
+                                    role="tab"
+                                    type="button"
+                                    data-concept-tab="hybrid"
+                                    aria-selected="false"
+                                    class="concept-tab text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg duration-state-change rounded-sm px-4 py-2.5 transition-colors"
+                                >
+                                    Hybrid
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Concept Panel: Adat Bugis-Makassar -->
+                        <div
+                            id="concept-panel-adat"
+                            class="concept-panel bg-light-surface-container-lowest border-champagne-gold p-gutter-lg gap-gutter-lg grid grid-cols-1 rounded-lg border lg:grid-cols-3"
+                        >
+                            <div class="flex flex-col gap-2">
+                                <span
+                                    data-design-text-token="label-sm"
+                                    class="bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm inline-flex self-start rounded-full px-2.5 py-1"
+                                    >Prosesi &amp; Teks MC</span
+                                >
+                                <h3
+                                    data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-light-on-surface"
+                                >
+                                    Mappettu Ada &amp; Mappacci
+                                </h3>
+                                <p
+                                    data-design-text-token="body-md"
+                                    class="font-body text-body-md text-light-on-surface-variant"
+                                >
+                                    Termasuk naskah sambutan keluarga, daftar
+                                    seserahan adat (<em>Erang-erang</em>), dan
+                                    panduan tata letak pelaminan serta
+                                    <em>Indo Botting</em>.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <span
+                                    data-design-text-token="label-sm"
+                                    class="bg-light-primary-container text-light-on-primary-container font-label text-label-sm inline-flex self-start rounded-full px-2.5 py-1"
+                                    >Dapur &amp; Saro</span
+                                >
+                                <h3
+                                    data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-light-on-surface"
+                                >
+                                    Kalkulator Masak Sendiri
+                                </h3>
+                                <p
+                                    data-design-text-token="body-md"
+                                    class="font-body text-body-md text-light-on-surface-variant"
+                                >
+                                    Takaran otomatis untuk menu khas seperti
+                                    <em>Toppalada Daging</em>,
+                                    <em>Nasu Likku Ayam</em>, dan
+                                    <em>Kue Bosara</em> lengkap dengan daftar
+                                    belanja H-2 &amp; H-1.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <span
+                                    data-design-text-token="label-sm"
+                                    class="bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm inline-flex self-start rounded-full px-2.5 py-1"
+                                    >Undangan &amp; Passolo</span
+                                >
+                                <h3
+                                    data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-light-on-surface"
+                                >
+                                    Motif Lipak Sabbe &amp; Lontara
+                                </h3>
+                                <p
+                                    data-design-text-token="body-md"
+                                    class="font-body text-body-md text-light-on-surface-variant"
+                                >
+                                    Template undangan bernuansa sutera Bugis
+                                    dengan blok &#34;Turut Mengundang&#34;
+                                    keluarga besar dan pencatatan buku tamu
+                                    <em>Passolo</em>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Concept Panel: Modern / Nasional -->
+                        <div
+                            id="concept-panel-modern"
+                            hidden
+                            class="concept-panel bg-light-surface-container-lowest border-champagne-gold p-gutter-lg gap-gutter-lg grid grid-cols-1 rounded-lg border lg:grid-cols-3"
+                        >
+                            <div class="flex flex-col gap-2">
+                                <span
+                                    data-design-text-token="label-sm"
+                                    class="bg-light-primary-container text-light-on-primary-container font-label text-label-sm inline-flex self-start rounded-full px-2.5 py-1"
+                                    >Prosesi &amp; Teks MC</span
+                                >
+                                <h3
+                                    data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-light-on-surface"
+                                >
+                                    Akad &amp; Resepsi Intimate / Gedung
+                                </h3>
+                                <p
+                                    data-design-text-token="body-md"
+                                    class="font-body text-body-md text-light-on-surface-variant"
+                                >
+                                    Rundown ringkas mulai dari sesi foto
+                                    keluarga, kirab pengantin, pemotongan kue,
+                                    hingga sesi lempar buket dan hiburan musik.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <span
+                                    data-design-text-token="label-sm"
+                                    class="bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm inline-flex self-start rounded-full px-2.5 py-1"
+                                    >Katering &amp; Stall</span
+                                >
+                                <h3
+                                    data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-light-on-surface"
+                                >
+                                    Rasio Prasmanan &amp; Gubukan
+                                </h3>
+                                <p
+                                    data-design-text-token="body-md"
+                                    class="font-body text-body-md text-light-on-surface-variant"
+                                >
+                                    Perhitungan otomatis porsi buffet utama vs.
+                                    pondokan/stall (Zuppa Soup, Dimsum, Sate)
+                                    agar tidak ada makanan terbuang atau kurang.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <span
+                                    data-design-text-token="label-sm"
+                                    class="bg-light-primary-container text-light-on-primary-container font-label text-label-sm inline-flex self-start rounded-full px-2.5 py-1"
+                                    >Undangan Minimalis</span
+                                >
+                                <h3
+                                    data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-light-on-surface"
+                                >
+                                    Tipografi Editorial &amp; RSVP Digital
+                                </h3>
+                                <p
+                                    data-design-text-token="body-md"
+                                    class="font-body text-body-md text-light-on-surface-variant"
+                                >
+                                    Desain undangan bersih dengan pilihan jadwal
+                                    sesi kehadiran tamu (Sesi 1 / Sesi 2) serta
+                                    amplop digital QRIS terintegrasi.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Concept Panel: Hybrid -->
+                        <div
+                            id="concept-panel-hybrid"
+                            hidden
+                            class="concept-panel bg-light-surface-container-lowest border-champagne-gold p-gutter-lg gap-gutter-lg grid grid-cols-1 rounded-lg border lg:grid-cols-3"
+                        >
+                            <div class="flex flex-col gap-2">
+                                <span
+                                    data-design-text-token="label-sm"
+                                    class="bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm inline-flex self-start rounded-full px-2.5 py-1"
+                                    >2-Hari Terpadu</span
+                                >
+                                <h3
+                                    data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-light-on-surface"
+                                >
+                                    Mappacci Rumah + Resepsi Gedung
+                                </h3>
+                                <p
+                                    data-design-text-token="body-md"
+                                    class="font-body text-body-md text-light-on-surface-variant"
+                                >
+                                    Memisahkan anggaran dan jadwal antara malam
+                                    <em>Mappacci</em> di kediaman orang tua
+                                    dengan resepsi nasional keesokan harinya di
+                                    gedung.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <span
+                                    data-design-text-token="label-sm"
+                                    class="bg-light-primary-container text-light-on-primary-container font-label text-label-sm inline-flex self-start rounded-full px-2.5 py-1"
+                                    >Konsumsi Ganda</span
+                                >
+                                <h3
+                                    data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-light-on-surface"
+                                >
+                                    Saro Rumah &amp; Katering Gedung
+                                </h3>
+                                <p
+                                    data-design-text-token="body-md"
+                                    class="font-body text-body-md text-light-on-surface-variant"
+                                >
+                                    Kalkulator belanja pasar aktif untuk acara
+                                    keluarga di rumah, sementara porsi resepsi
+                                    gedung dihitung menggunakan rasio katering
+                                    profesional.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <span
+                                    data-design-text-token="label-sm"
+                                    class="bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm inline-flex self-start rounded-full px-2.5 py-1"
+                                    >Undangan Multi-Sesi</span
+                                >
+                                <h3
+                                    data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-light-on-surface"
+                                >
+                                    Undangan Khusus Keluarga &amp; Umum
+                                </h3>
+                                <p
+                                    data-design-text-token="body-md"
+                                    class="font-body text-body-md text-light-on-surface-variant"
+                                >
+                                    Cetak varian undangan berbeda untuk kerabat
+                                    dekat (menyertakan jadwal Mappacci) dan tamu
+                                    umum/rekan kerja (khusus resepsi).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pricing Section -->
+                <section
+                    id="harga"
+                    class="px-gutter-lg mx-auto max-w-7xl py-16 lg:py-20"
+                >
+                    <div class="mx-auto mb-12 max-w-2xl text-center">
+                        <h2
+                            data-design-text-token="display-md"
+                            class="text-display-md-mobile lg:text-display-md text-light-on-surface font-display"
+                        >
+                            Harga Sederhana &amp; Transparan
+                        </h2>
+                        <p
+                            data-design-text-token="body-lg"
+                            class="font-body text-body-lg text-light-on-surface-variant mt-3"
+                        >
+                            Mulai hitung anggaran dan porsi dapur secara gratis.
+                            Tingkatkan hanya saat siap mencetak dan mengunduh
+                            dokumen lengkap.
+                        </p>
+                    </div>
+
+                    <div
+                        class="gap-gutter-lg grid grid-cols-1 items-stretch md:grid-cols-3"
+                    >
+                        <!-- Tier 1: Gratis -->
+                        <article
+                            data-component-id="card-action"
+                            data-component-type="card"
+                            data-component-variant="action"
+                            class="bg-light-surface-container-lowest border-light-outline-variant p-gutter-lg gap-gutter-lg flex h-full flex-col justify-between rounded-lg border shadow-sm"
+                        >
+                            <div class="gap-gutter-md flex flex-col">
+                                <div>
+                                    <h3
+                                        data-design-text-token="headline-sm"
+                                        class="font-headline text-headline-sm text-light-on-surface"
+                                    >
+                                        Gratis
+                                    </h3>
+                                    <p
+                                        data-design-text-token="body-sm"
+                                        class="font-body text-body-sm text-light-on-surface-variant mt-1"
+                                    >
+                                        Untuk mulai merancang anggaran awal
+                                    </p>
+                                </div>
+                                <div class="flex items-baseline gap-1">
+                                    <span
+                                        data-design-text-token="display-md"
+                                        class="font-headline text-display-md text-light-on-surface tabular-nums"
+                                        >Rp 0</span
+                                    >
+                                </div>
+                                <ul
+                                    class="border-light-outline-variant flex flex-col gap-3 border-t pt-2"
+                                >
+                                    <li class="flex items-start gap-2.5">
+                                        <span
+                                            class="material-symbols-outlined text-light-primary mt-0.5 text-[18px]"
+                                            aria-hidden="true"
+                                            >check_circle</span
+                                        >
+                                        <span
+                                            data-design-text-token="body-md"
+                                            class="font-body text-body-md text-light-on-surface"
+                                            >Kalkulator Anggaran &amp; Dui
+                                            Menre</span
+                                        >
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span
+                                            class="material-symbols-outlined text-light-primary mt-0.5 text-[18px]"
+                                            aria-hidden="true"
+                                            >check_circle</span
+                                        >
+                                        <span
+                                            data-design-text-token="body-md"
+                                            class="font-body text-body-md text-light-on-surface"
+                                            >Kalkulator Porsi Dapur &amp;
+                                            Katering</span
+                                        >
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span
+                                            class="material-symbols-outlined text-light-primary mt-0.5 text-[18px]"
+                                            aria-hidden="true"
+                                            >check_circle</span
+                                        >
+                                        <span
+                                            data-design-text-token="body-md"
+                                            class="font-body text-body-md text-light-on-surface"
+                                            >Pratinjau Rundown Adat &amp;
+                                            Modern</span
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                            <footer>
+                                <a
+                                    href="#mulai"
+                                    class="border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low duration-state-change inline-flex w-full items-center justify-center rounded border px-4 py-3 transition-colors"
+                                >
+                                    Mulai Gratis Sekarang
+                                </a>
+                            </footer>
+                        </article>
+
+                        <!-- Tier 2: Paket Komplit (Best Value) -->
+                        <article
+                            data-component-id="card-action"
+                            data-component-type="card"
+                            data-component-variant="action"
+                            class="bg-light-surface-container-lowest border-champagne-gold p-gutter-lg gap-gutter-lg relative flex h-full flex-col justify-between rounded-lg border-2 shadow-md"
+                        >
+                            <div class="gap-gutter-md flex flex-col">
+                                <div
+                                    class="flex items-start justify-between gap-2"
+                                >
+                                    <div>
+                                        <h3
+                                            data-design-text-token="headline-sm"
+                                            class="font-headline text-headline-sm text-light-on-surface"
+                                        >
+                                            Paket Komplit
+                                        </h3>
+                                        <p
+                                            data-design-text-token="body-sm"
+                                            class="font-body text-body-sm text-light-on-surface-variant mt-1"
+                                        >
+                                            Paling hemat untuk calon pengantin
+                                        </p>
+                                    </div>
+                                    <span
+                                        data-design-text-token="label-sm"
+                                        class="bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm rounded-full px-3 py-1"
+                                        >Best Value</span
+                                    >
+                                </div>
+                                <div class="flex items-baseline gap-2">
+                                    <span
+                                        data-design-text-token="display-md"
+                                        class="font-headline text-display-md text-light-primary tabular-nums"
+                                        >Rp 89.000</span
+                                    >
+                                    <span
+                                        data-design-text-token="body-sm"
+                                        class="font-body text-body-sm text-light-on-surface-variant"
+                                        >/ Sekali Bayar</span
+                                    >
+                                </div>
+                                <ul
+                                    class="border-light-outline-variant flex flex-col gap-3 border-t pt-2"
+                                >
+                                    <li class="flex items-start gap-2.5">
+                                        <span
+                                            class="material-symbols-outlined text-light-primary mt-0.5 text-[18px]"
+                                            style="font-variation-settings: &#39;FILL&#39; 1;"
+                                            aria-hidden="true"
+                                            >check_circle</span
+                                        >
+                                        <span
+                                            data-design-text-token="body-md"
+                                            class="font-body text-body-md text-light-on-surface"
+                                            >Ekspor PDF Belanja Pasar &amp;
+                                            Kirim WhatsApp Panitia</span
+                                        >
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span
+                                            class="material-symbols-outlined text-light-primary mt-0.5 text-[18px]"
+                                            style="font-variation-settings: &#39;FILL&#39; 1;"
+                                            aria-hidden="true"
+                                            >check_circle</span
+                                        >
+                                        <span
+                                            data-design-text-token="body-md"
+                                            class="font-body text-body-md text-light-on-surface"
+                                            >Generator Rundown &amp; Teks MC
+                                            Lengkap (PDF/Word)</span
+                                        >
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span
+                                            class="material-symbols-outlined text-light-primary mt-0.5 text-[18px]"
+                                            style="font-variation-settings: &#39;FILL&#39; 1;"
+                                            aria-hidden="true"
+                                            >check_circle</span
+                                        >
+                                        <span
+                                            data-design-text-token="body-md"
+                                            class="font-body text-body-md text-light-on-surface"
+                                            >Undangan Digital + Undangan Cetak
+                                            300 DPI Unlimited Revisi</span
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                            <footer>
+                                <a
+                                    href="#mulai"
+                                    class="bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container duration-state-change inline-flex w-full items-center justify-center rounded px-4 py-3 shadow-sm transition-colors"
+                                >
+                                    Pilih Paket Komplit
+                                </a>
+                            </footer>
+                        </article>
+
+                        <!-- Tier 3: Mitra Vendor B2B -->
+                        <article
+                            data-component-id="card-action"
+                            data-component-type="card"
+                            data-component-variant="action"
+                            class="bg-light-surface-container-lowest border-light-outline-variant p-gutter-lg gap-gutter-lg flex h-full flex-col justify-between rounded-lg border shadow-sm"
+                        >
+                            <div class="gap-gutter-md flex flex-col">
+                                <div>
+                                    <h3
+                                        data-design-text-token="headline-sm"
+                                        class="font-headline text-headline-sm text-light-on-surface"
+                                    >
+                                        Mitra Vendor B2B
+                                    </h3>
+                                    <p
+                                        data-design-text-token="body-sm"
+                                        class="font-body text-body-sm text-light-on-surface-variant mt-1"
+                                    >
+                                        Untuk MUA / Indo Botting &amp;
+                                        Percetakan Lokal
+                                    </p>
+                                </div>
+                                <div class="flex items-baseline gap-2">
+                                    <span
+                                        data-design-text-token="display-md"
+                                        class="font-headline text-display-md text-light-on-surface tabular-nums"
+                                        >Rp 149.000</span
+                                    >
+                                    <span
+                                        data-design-text-token="body-sm"
+                                        class="font-body text-body-sm text-light-on-surface-variant"
+                                        >/ Bulan</span
+                                    >
+                                </div>
+                                <ul
+                                    class="border-light-outline-variant flex flex-col gap-3 border-t pt-2"
+                                >
+                                    <li class="flex items-start gap-2.5">
+                                        <span
+                                            class="material-symbols-outlined text-light-primary mt-0.5 text-[18px]"
+                                            aria-hidden="true"
+                                            >check_circle</span
+                                        >
+                                        <span
+                                            data-design-text-token="body-md"
+                                            class="font-body text-body-md text-light-on-surface"
+                                            >Kelola hingga 25 proyek klien
+                                            sekaligus</span
+                                        >
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span
+                                            class="material-symbols-outlined text-light-primary mt-0.5 text-[18px]"
+                                            aria-hidden="true"
+                                            >check_circle</span
+                                        >
+                                        <span
+                                            data-design-text-token="body-md"
+                                            class="font-body text-body-md text-light-on-surface"
+                                            >White-label logo percetakan / WO
+                                            pada PDF</span
+                                        >
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span
+                                            class="material-symbols-outlined text-light-primary mt-0.5 text-[18px]"
+                                            aria-hidden="true"
+                                            >check_circle</span
+                                        >
+                                        <span
+                                            data-design-text-token="body-md"
+                                            class="font-body text-body-md text-light-on-surface"
+                                            >Batch export 2-up A4 siap mesin
+                                            cetak</span
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                            <footer>
+                                <a
+                                    href="#vendor"
+                                    class="border-champagne-gold bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-secondary-container duration-state-change inline-flex w-full items-center justify-center rounded border px-4 py-3 transition-colors"
+                                >
+                                    Daftar Mitra Vendor
+                                </a>
+                            </footer>
+                        </article>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Footer with Cultural Motif Divider -->
+            <footer
+                class="bg-light-surface-container-low border-light-outline-variant border-t"
+            >
+                <!-- Cultural Motif Divider (Lipak Sabbe geometric border) -->
+                <div
+                    class="bg-light-primary flex h-2.5 w-full items-center justify-center overflow-hidden"
+                    aria-hidden="true"
+                >
+                    <div
+                        class="h-full w-full opacity-40"
+                        style="
+                            background-image: repeating-linear-gradient(
+                                90deg,
+                                #c5a059 0px,
+                                #c5a059 8px,
+                                transparent 8px,
+                                transparent 16px
+                            );
+                        "
+                    ></div>
                 </div>
-                <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Target Porsi Dapur</span>
-                  <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums mt-1">300 Porsi</p>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Dari 120 undangan (× 2,5)</p>
+
+                <div
+                    class="px-gutter-lg gap-gutter-lg mx-auto flex max-w-7xl flex-col items-start justify-between py-12 md:flex-row md:items-center"
+                >
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-center gap-2">
+                            <span
+                                data-design-text-token="headline-sm"
+                                class="font-headline text-headline-sm text-light-primary"
+                                >RancangNikah</span
+                            >
+                            <span
+                                data-design-text-token="label-sm"
+                                class="bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm rounded-full px-2 py-0.5"
+                                >Makassar &amp; Nusantara</span
+                            >
+                        </div>
+                        <p
+                            data-design-text-token="body-sm"
+                            class="font-body text-body-sm text-light-on-surface-variant"
+                        >
+                            Platform perencanaan pernikahan Adat &amp; Modern
+                            untuk keluarga Indonesia.
+                        </p>
+                    </div>
+
+                    <div class="gap-gutter-lg flex flex-wrap items-center">
+                        <a
+                            href="#fitur"
+                            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+                            >Fitur Utama</a
+                        >
+                        <a
+                            href="#konsep"
+                            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+                            >Kalkulator Porsi</a
+                        >
+                        <a
+                            href="#harga"
+                            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+                            >Paket Harga</a
+                        >
+                        <a
+                            href="#whatsapp"
+                            class="bg-light-surface-container-lowest border-whatsapp-green text-whatsapp-green font-label text-label-md hover:bg-light-success-container duration-state-change inline-flex items-center gap-2 rounded-full border px-4 py-2 transition-colors"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[18px]"
+                                aria-hidden="true"
+                                >chat</span
+                            >
+                            <span>Bantuan WhatsApp</span>
+                        </a>
+                    </div>
                 </div>
-              </div>
-
-              <!-- Kitchen Shopping List Card -->
-              <div class="rounded-md border border-light-outline-variant overflow-hidden">
-                <div class="bg-light-primary px-4 py-2.5 flex items-center justify-between text-light-on-primary">
-                  <span data-design-text-token="label-md" class="font-label text-label-md">Daftar Belanja Dapur (Saro) — Otomatis</span>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded bg-light-on-primary/15">Siap Belanja H-1</span>
-                </div>
-                <div class="divide-y divide-light-outline-variant bg-light-surface-container-lowest">
-                  <div class="px-4 py-3 flex items-center justify-between">
-                    <div>
-                      <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Daging Sapi (Toppalada)</p>
-                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Menu utama 300 porsi</p>
-                    </div>
-                    <div class="text-right tabular-nums">
-                      <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">18 kg</p>
-                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary font-semibold">Rp 2.520.000</p>
-                    </div>
-                  </div>
-                  <div class="px-4 py-3 flex items-center justify-between">
-                    <div>
-                      <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Ayam Kampung (Nasu Likku)</p>
-                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Potong 12 per ekor</p>
-                    </div>
-                    <div class="text-right tabular-nums">
-                      <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">25 ekor</p>
-                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary font-semibold">Rp 1.625.000</p>
-                    </div>
-                  </div>
-                  <div class="px-4 py-3 flex items-center justify-between">
-                    <div>
-                      <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Beras Ketan &amp; Gula Merah (Kue Bosara)</p>
-                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">120 bosara meja tamu</p>
-                    </div>
-                    <div class="text-right tabular-nums">
-                      <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">5 kg</p>
-                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary font-semibold">Rp 145.000</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Interactive Feature Highlight (3 Pillars) -->
-      <section id="fitur" class="py-16 lg:py-20 max-w-7xl mx-auto px-gutter-lg">
-        <div class="max-w-2xl mb-12">
-          <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface text-balance">
-            Satu Input, Tiga Pilar Persiapan Pernikahan Otomatis
-          </h2>
-          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant mt-3 text-pretty">
-            Dirancang khusus untuk kebutuhan dapur gotong royong, tata cara adat, hingga undangan cetak hemat kertas.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          <!-- Pillar 1 -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-            <div class="w-12 h-12 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center">
-              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">skillet</span>
-            </div>
-            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
-              Kalkulator Dapur (Saro) &amp; Katering
-            </h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant flex-1">
-              Hitung otomatis bahan pasar (kg daging, ekor ayam, bumbu) untuk 300+ tamu masak sendiri, atau bagi rasio prasmanan dan gubukan katering gedung.
-            </p>
-            <div class="pt-2 border-t border-light-outline-variant flex items-center justify-between text-light-primary">
-              <span data-design-text-token="label-md" class="font-label text-label-md">Ekspor PDF &amp; WhatsApp Panitia</span>
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-            </div>
-          </article>
-
-          <!-- Pillar 2 -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-            <div class="w-12 h-12 rounded-md bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center">
-              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">event_note</span>
-            </div>
-            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
-              Generator Rundown &amp; Teks MC Otomatis
-            </h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant flex-1">
-              Alur acara siap pakai lengkap dengan naskah MC untuk <em>Mappettu Ada</em>, <em>Mappacci</em>, Akad Nikah, Resepsi Adat, hingga resepsi Nasional Modern.
-            </p>
-            <div class="pt-2 border-t border-light-outline-variant flex items-center justify-between text-light-tertiary">
-              <span data-design-text-token="label-md" class="font-label text-label-md">Susunan Jam &amp; Naskah Adat</span>
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-            </div>
-          </article>
-
-          <!-- Pillar 3 -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-            <div class="w-12 h-12 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
-              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">qr_code_2</span>
-            </div>
-            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
-              Undangan Cetak Siap Print (PDF) &amp; Digital
-            </h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant flex-1">
-              Tata letak cetak 2-up dalam 1 lembar A4 (300 DPI) lengkap dengan garis potong dan QR Maps lokasi, plus tautan undangan web ramah ponsel.
-            </p>
-            <div class="pt-2 border-t border-light-outline-variant flex items-center justify-between text-light-secondary">
-              <span data-design-text-token="label-md" class="font-label text-label-md">Hemat Kertas &amp; Revisi Tanpa Batas</span>
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Concept Switcher Preview -->
-      <section id="konsep" class="py-16 bg-light-surface-container-low border-y border-light-outline-variant">
-        <div class="max-w-7xl mx-auto px-gutter-lg">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-10">
-            <div>
-              <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface">
-                Menyesuaikan Konsep Pernikahan Anda
-              </h2>
-              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant mt-2 max-w-prose">
-                Pilih konsep acara untuk melihat bagaimana RancangNikah menyesuaikan pos anggaran, menu konsumsi, dan susunan rundown.
-              </p>
-            </div>
-
-            <!-- Interactive Concept Tabs -->
-            <div role="tablist" aria-label="Pilihan Konsep Pernikahan" class="inline-flex flex-wrap p-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant gap-1">
-              <button role="tab" type="button" data-concept-tab="adat" aria-selected="true" class="concept-tab px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
-                Adat Bugis-Makassar
-              </button>
-              <button role="tab" type="button" data-concept-tab="modern" aria-selected="false" class="concept-tab px-4 py-2.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-                Modern / Nasional
-              </button>
-              <button role="tab" type="button" data-concept-tab="hybrid" aria-selected="false" class="concept-tab px-4 py-2.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-                Hybrid
-              </button>
-            </div>
-          </div>
-
-          <!-- Concept Panel: Adat Bugis-Makassar -->
-          <div id="concept-panel-adat" class="concept-panel bg-light-surface-container-lowest border border-champagne-gold rounded-lg p-gutter-lg grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
-            <div class="flex flex-col gap-2">
-              <span data-design-text-token="label-sm" class="inline-flex self-start px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Prosesi &amp; Teks MC</span>
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Mappettu Ada &amp; Mappacci</h3>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                Termasuk naskah sambutan keluarga, daftar seserahan adat (<em>Erang-erang</em>), dan panduan tata letak pelaminan serta <em>Indo Botting</em>.
-              </p>
-            </div>
-            <div class="flex flex-col gap-2">
-              <span data-design-text-token="label-sm" class="inline-flex self-start px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Dapur &amp; Saro</span>
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Kalkulator Masak Sendiri</h3>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                Takaran otomatis untuk menu khas seperti <em>Toppalada Daging</em>, <em>Nasu Likku Ayam</em>, dan <em>Kue Bosara</em> lengkap dengan daftar belanja H-2 &amp; H-1.
-              </p>
-            </div>
-            <div class="flex flex-col gap-2">
-              <span data-design-text-token="label-sm" class="inline-flex self-start px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Undangan &amp; Passolo</span>
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Motif Lipak Sabbe &amp; Lontara</h3>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                Template undangan bernuansa sutera Bugis dengan blok &#34;Turut Mengundang&#34; keluarga besar dan pencatatan buku tamu <em>Passolo</em>.
-              </p>
-            </div>
-          </div>
-
-          <!-- Concept Panel: Modern / Nasional -->
-          <div id="concept-panel-modern" hidden class="concept-panel bg-light-surface-container-lowest border border-champagne-gold rounded-lg p-gutter-lg grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
-            <div class="flex flex-col gap-2">
-              <span data-design-text-token="label-sm" class="inline-flex self-start px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Prosesi &amp; Teks MC</span>
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Akad &amp; Resepsi Intimate / Gedung</h3>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                Rundown ringkas mulai dari sesi foto keluarga, kirab pengantin, pemotongan kue, hingga sesi lempar buket dan hiburan musik.
-              </p>
-            </div>
-            <div class="flex flex-col gap-2">
-              <span data-design-text-token="label-sm" class="inline-flex self-start px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Katering &amp; Stall</span>
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Rasio Prasmanan &amp; Gubukan</h3>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                Perhitungan otomatis porsi buffet utama vs. pondokan/stall (Zuppa Soup, Dimsum, Sate) agar tidak ada makanan terbuang atau kurang.
-              </p>
-            </div>
-            <div class="flex flex-col gap-2">
-              <span data-design-text-token="label-sm" class="inline-flex self-start px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Undangan Minimalis</span>
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Tipografi Editorial &amp; RSVP Digital</h3>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                Desain undangan bersih dengan pilihan jadwal sesi kehadiran tamu (Sesi 1 / Sesi 2) serta amplop digital QRIS terintegrasi.
-              </p>
-            </div>
-          </div>
-
-          <!-- Concept Panel: Hybrid -->
-          <div id="concept-panel-hybrid" hidden class="concept-panel bg-light-surface-container-lowest border border-champagne-gold rounded-lg p-gutter-lg grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
-            <div class="flex flex-col gap-2">
-              <span data-design-text-token="label-sm" class="inline-flex self-start px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">2-Hari Terpadu</span>
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Mappacci Rumah + Resepsi Gedung</h3>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                Memisahkan anggaran dan jadwal antara malam <em>Mappacci</em> di kediaman orang tua dengan resepsi nasional keesokan harinya di gedung.
-              </p>
-            </div>
-            <div class="flex flex-col gap-2">
-              <span data-design-text-token="label-sm" class="inline-flex self-start px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Konsumsi Ganda</span>
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Saro Rumah &amp; Katering Gedung</h3>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                Kalkulator belanja pasar aktif untuk acara keluarga di rumah, sementara porsi resepsi gedung dihitung menggunakan rasio katering profesional.
-              </p>
-            </div>
-            <div class="flex flex-col gap-2">
-              <span data-design-text-token="label-sm" class="inline-flex self-start px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Undangan Multi-Sesi</span>
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Undangan Khusus Keluarga &amp; Umum</h3>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                Cetak varian undangan berbeda untuk kerabat dekat (menyertakan jadwal Mappacci) dan tamu umum/rekan kerja (khusus resepsi).
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Pricing Section -->
-      <section id="harga" class="py-16 lg:py-20 max-w-7xl mx-auto px-gutter-lg">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface">
-            Harga Sederhana &amp; Transparan
-          </h2>
-          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant mt-3">
-            Mulai hitung anggaran dan porsi dapur secara gratis. Tingkatkan hanya saat siap mencetak dan mengunduh dokumen lengkap.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          <!-- Tier 1: Gratis -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
-            <div class="flex flex-col gap-gutter-md">
-              <div>
-                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Gratis</h3>
-                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">Untuk mulai merancang anggaran awal</p>
-              </div>
-              <div class="flex items-baseline gap-1">
-                <span data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface tabular-nums">Rp 0</span>
-              </div>
-              <ul class="flex flex-col gap-3 pt-2 border-t border-light-outline-variant">
-                <li class="flex items-start gap-2.5">
-                  <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Kalkulator Anggaran &amp; Dui Menre</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Kalkulator Porsi Dapur &amp; Katering</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Pratinjau Rundown Adat &amp; Modern</span>
-                </li>
-              </ul>
-            </div>
-            <footer>
-              <a href="#mulai" class="w-full inline-flex items-center justify-center py-3 px-4 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
-                Mulai Gratis Sekarang
-              </a>
             </footer>
-          </article>
-
-          <!-- Tier 2: Paket Komplit (Best Value) -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border-2 border-champagne-gold rounded-lg p-gutter-lg shadow-md flex flex-col justify-between gap-gutter-lg relative">
-            <div class="flex flex-col gap-gutter-md">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Paket Komplit</h3>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">Paling hemat untuk calon pengantin</p>
-                </div>
-                <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Best Value</span>
-              </div>
-              <div class="flex items-baseline gap-2">
-                <span data-design-text-token="display-md" class="font-headline text-display-md text-light-primary tabular-nums">Rp 89.000</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ Sekali Bayar</span>
-              </div>
-              <ul class="flex flex-col gap-3 pt-2 border-t border-light-outline-variant">
-                <li class="flex items-start gap-2.5">
-                  <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Ekspor PDF Belanja Pasar &amp; Kirim WhatsApp Panitia</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Generator Rundown &amp; Teks MC Lengkap (PDF/Word)</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Undangan Digital + Undangan Cetak 300 DPI Unlimited Revisi</span>
-                </li>
-              </ul>
-            </div>
-            <footer>
-              <a href="#mulai" class="w-full inline-flex items-center justify-center py-3 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change shadow-sm">
-                Pilih Paket Komplit
-              </a>
-            </footer>
-          </article>
-
-          <!-- Tier 3: Mitra Vendor B2B -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
-            <div class="flex flex-col gap-gutter-md">
-              <div>
-                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Mitra Vendor B2B</h3>
-                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">Untuk MUA / Indo Botting &amp; Percetakan Lokal</p>
-              </div>
-              <div class="flex items-baseline gap-2">
-                <span data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface tabular-nums">Rp 149.000</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ Bulan</span>
-              </div>
-              <ul class="flex flex-col gap-3 pt-2 border-t border-light-outline-variant">
-                <li class="flex items-start gap-2.5">
-                  <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Kelola hingga 25 proyek klien sekaligus</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">White-label logo percetakan / WO pada PDF</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Batch export 2-up A4 siap mesin cetak</span>
-                </li>
-              </ul>
-            </div>
-            <footer>
-              <a href="#vendor" class="w-full inline-flex items-center justify-center py-3 px-4 rounded border border-champagne-gold bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
-                Daftar Mitra Vendor
-              </a>
-            </footer>
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer with Cultural Motif Divider -->
-    <footer class="bg-light-surface-container-low border-t border-light-outline-variant">
-      <!-- Cultural Motif Divider (Lipak Sabbe geometric border) -->
-      <div class="w-full h-2.5 bg-light-primary flex items-center justify-center overflow-hidden" aria-hidden="true">
-        <div class="w-full h-full opacity-40" style="background-image: repeating-linear-gradient(90deg, #C5A059 0px, #C5A059 8px, transparent 8px, transparent 16px);"></div>
-      </div>
-
-      <div class="max-w-7xl mx-auto px-gutter-lg py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
-        <div class="flex flex-col gap-2">
-          <div class="flex items-center gap-2">
-            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">RancangNikah</span>
-            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Makassar &amp; Nusantara</span>
-          </div>
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
-            Platform perencanaan pernikahan Adat &amp; Modern untuk keluarga Indonesia.
-          </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-gutter-lg">
-          <a href="#fitur" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Fitur Utama</a>
-          <a href="#konsep" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Kalkulator Porsi</a>
-          <a href="#harga" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Paket Harga</a>
-          <a href="#whatsapp" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-light-surface-container-lowest border border-whatsapp-green text-whatsapp-green font-label text-label-md hover:bg-light-success-container transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
-            <span>Bantuan WhatsApp</span>
-          </a>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <script>
-    (function () {
-      var tabs = document.querySelectorAll('.concept-tab');
-      var panels = document.querySelectorAll('.concept-panel');
-      tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          var target = tab.getAttribute('data-concept-tab');
-          tabs.forEach(function (t) {
-            var active = t === tab;
-            t.setAttribute('aria-selected', active ? 'true' : 'false');
-            t.classList.toggle('bg-light-primary', active);
-            t.classList.toggle('text-light-on-primary', active);
-            t.classList.toggle('text-light-on-surface-variant', !active);
-          });
-          panels.forEach(function (p) {
-            p.hidden = p.id !== 'concept-panel-' + target;
-          });
-        });
-      });
-    })();
-  </script>
-
-
-</body></html>
+        <script>
+            (function () {
+                var tabs = document.querySelectorAll('.concept-tab');
+                var panels = document.querySelectorAll('.concept-panel');
+                tabs.forEach(function (tab) {
+                    tab.addEventListener('click', function () {
+                        var target = tab.getAttribute('data-concept-tab');
+                        tabs.forEach(function (t) {
+                            var active = t === tab;
+                            t.setAttribute(
+                                'aria-selected',
+                                active ? 'true' : 'false',
+                            );
+                            t.classList.toggle('bg-light-primary', active);
+                            t.classList.toggle('text-light-on-primary', active);
+                            t.classList.toggle(
+                                'text-light-on-surface-variant',
+                                !active,
+                            );
+                        });
+                        panels.forEach(function (p) {
+                            p.hidden = p.id !== 'concept-panel-' + target;
+                        });
+                    });
+                });
+            })();
+        </script>
+    </body>
+</html>

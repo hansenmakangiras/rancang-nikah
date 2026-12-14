@@ -2,6 +2,8 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Widgets\AdminStatsOverview;
+use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -11,7 +13,6 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -27,10 +28,27 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
+            ->viteTheme('resources/css/filament/admin/theme.css')
+            ->defaultThemeMode(ThemeMode::Light)
+            ->font('Plus Jakarta Sans')
+            ->brandLogo(asset('images/logo/logo-light.png'))
+            ->darkModeBrandLogo(asset('images/logo/logo-dark.png'))
+            ->favicon(asset('images/logo/favicon-dark.png'))
+            ->brandLogoHeight('2.8rem')
             ->login()
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::hex('#0F5132'),
+                'warning' => Color::hex('#C5A059'),
+                'danger' => Color::hex('#7A1C24'),
+                'success' => Color::hex('#15803D'),
+                'info' => Color::hex('#775A19'),
+                'gray' => Color::Stone,
             ])
+            ->navigationGroups([
+                'Manajemen Pelanggan',
+                'Master Data Adat & Dapur',
+            ])
+            ->sidebarCollapsibleOnDesktop()
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
@@ -39,7 +57,7 @@ class AdminPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 AccountWidget::class,
-                FilamentInfoWidget::class,
+                AdminStatsOverview::class,
             ])
             ->middleware([
                 DisableBladeIconComponents::class,

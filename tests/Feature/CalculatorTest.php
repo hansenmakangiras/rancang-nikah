@@ -135,6 +135,49 @@ class CalculatorTest extends TestCase
             ->assertJsonPath('total_estimated_cost', 33000);
     }
 
+    public function test_market_shopping_list_print_view_renders_both_shopping_phases(): void
+    {
+        $html = view('prints.market-shopping-list', [
+            'calculation' => [
+                'preset_name' => 'Adat Bugis-Makassar',
+                'target_portions' => 200,
+                'total_estimated_cost' => 15000,
+                'cost_per_portion' => 75,
+                'shopping_phases' => [
+                    'dry_h_minus_2' => [
+                        'label' => 'Belanja Bahan Kering (H-2)',
+                        'items' => [[
+                            'name' => 'Beras',
+                            'quantity' => 10,
+                            'unit' => 'kg',
+                            'unit_price' => 1000,
+                            'subtotal' => 10000,
+                        ]],
+                        'subtotal' => 10000,
+                    ],
+                    'fresh_h_minus_1' => [
+                        'label' => 'Belanja Bahan Basah & Segar (H-1 Subuh)',
+                        'items' => [[
+                            'name' => 'Ayam',
+                            'quantity' => 2.5,
+                            'unit' => 'kg',
+                            'unit_price' => 2000,
+                            'subtotal' => 5000,
+                        ]],
+                        'subtotal' => 5000,
+                    ],
+                ],
+            ],
+        ])->render();
+
+        $this->assertStringContainsString('Belanja Bahan Kering (H-2)', $html);
+        $this->assertStringContainsString('Beras', $html);
+        $this->assertStringContainsString('Belanja Bahan Basah &amp; Segar (H-1 Subuh)', $html);
+        $this->assertStringContainsString('Ayam', $html);
+        $this->assertStringContainsString('Rp 10.000', $html);
+        $this->assertStringContainsString('Harga merupakan estimasi contoh', $html);
+    }
+
     public function test_rancang_nikah_seeder_can_run_repeatedly_without_duplicates(): void
     {
         $this->seed(RancangNikahSeeder::class);

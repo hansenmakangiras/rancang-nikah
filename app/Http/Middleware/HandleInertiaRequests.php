@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Project;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -41,6 +42,40 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'activeProject' => function () use ($request): ?array {
+                $user = $request->user();
+                if (! $user) {
+                    return null;
+                }
+
+                $project = Project::query()
+                    ->where(function ($query) use ($user): void {
+                        $query->where('user_id', $user->id)
+                            ->orWhereHas('members', fn ($members) => $members
+                                ->where('user_id', $user->id)
+                                ->whereNotNull('accepted_at'));
+                    })
+                    ->orderByDesc('updated_at')
+                    ->orderByDesc('id')
+                    ->first();
+
+                if (! $project) {
+                    return null;
+                }
+
+                $name = collect([$project->groom_nickname, $project->bride_nickname])
+                    ->filter(fn (?string $part) => filled($part))
+                    ->implode(' & ');
+
+                return [
+                    'id' => $project->id,
+                    'name' => $name !== '' ? $name : 'Acara Pernikahan',
+                    'concept' => $project->concept_type ?? 'adat',
+                    'event_date' => $project->event_date?->format('Y-m-d'),
+                    'venue_name' => $project->venue_name,
+                    'complete' => (bool) $project->onboarding_completed_at,
+                ];
+            },
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }

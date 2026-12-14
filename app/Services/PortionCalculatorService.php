@@ -5,11 +5,33 @@ namespace App\Services;
 use App\Models\CulturalPreset;
 use App\Models\Recipe;
 
+/**
+ * @phpstan-type ShoppingItem array{name: string, quantity: float, unit: string, unit_price: int, subtotal: int}
+ * @phpstan-type ShoppingPhase array{label: string, items: list<ShoppingItem>, subtotal: int}
+ * @phpstan-type SelfCookCalculation array{
+ *     mode: 'self_cook',
+ *     preset_name: string,
+ *     target_portions: int,
+ *     shopping_phases: array{dry_h_minus_2: ShoppingPhase, fresh_h_minus_1: ShoppingPhase},
+ *     total_estimated_cost: int,
+ *     cost_per_portion: int
+ * }
+ * @phpstan-type CateringCalculation array{
+ *     mode: 'catering',
+ *     target_portions: int,
+ *     allocation: array{buffet_portions: int, stall_portions: int, recommended_stall_menus: int, portions_per_stall: int},
+ *     total_estimated_cost: int|null,
+ *     cost_per_portion: int|null
+ * }
+ */
 class PortionCalculatorService
 {
     /**
      * Menghitung kebutuhan bahan dapur (Mode Masak Sendiri)
      * atau pembagian porsi Buffet vs Gubukan (Mode Katering).
+     *
+     * @param  array<int, int>  $selectedRecipeIds
+     * @return SelfCookCalculation|CateringCalculation
      */
     public function calculate(
         int $culturalPresetId,
@@ -18,16 +40,35 @@ class PortionCalculatorService
         array $selectedRecipeIds = [],
         ?int $cateringPricePerPax = null
     ): array {
-        $preset = CulturalPreset::findOrFail($culturalPresetId);
+        $preset = CulturalPreset::query()->findOrFail($culturalPresetId);
         $targetPortions = (int) ceil($invitationCount * (float) $preset->guest_multiplier);
 
         if ($cateringMode === 'catering') {
             return $this->calculateCateringMode($targetPortions, $cateringPricePerPax);
         }
 
-        return $this->calculateSelfCookMode($preset, $targetPortions, $selectedRecipeIds);
+        return $this->calculateSelfCookMode($preset, $targetPortions, array_values($selectedRecipeIds));
     }
 
+    /**
+     * @param  array<int, int>  $selectedRecipeIds
+     * @return SelfCookCalculation
+     */
+    public function calculateSelfCookShoppingList(
+        int $culturalPresetId,
+        int $invitationCount,
+        array $selectedRecipeIds = []
+    ): array {
+        $preset = CulturalPreset::query()->findOrFail($culturalPresetId);
+        $targetPortions = (int) ceil($invitationCount * (float) $preset->guest_multiplier);
+
+        return $this->calculateSelfCookMode($preset, $targetPortions, array_values($selectedRecipeIds));
+    }
+
+    /**
+     * @param  list<int>  $selectedRecipeIds
+     * @return SelfCookCalculation
+     */
     protected function calculateSelfCookMode(CulturalPreset $preset, int $targetPortions, array $selectedRecipeIds): array
     {
         $query = Recipe::with('ingredients')
@@ -39,40 +80,54 @@ class PortionCalculatorService
         }
 
         $recipes = $query->get();
-        $aggregated = [
-            'dry_h_minus_2' => [],
-            'fresh_h_minus_1' => [],
-        ];
+        $dryAggregated = [];
+        $freshAggregated = [];
 
         foreach ($recipes as $recipe) {
             $scaleFactor = $targetPortions / max(1, $recipe->base_portions);
 
             foreach ($recipe->ingredients as $ingredient) {
-                $phase = $ingredient->shopping_phase;
                 $key = strtolower(trim($ingredient->name)).'_'.strtolower($ingredient->unit);
 
                 $rawQty = (float) $ingredient->quantity_per_base * $scaleFactor;
                 $roundedQty = $this->roundMarketUnit($rawQty, $ingredient->unit);
 
-                if (! isset($aggregated[$phase][$key])) {
-                    $aggregated[$phase][$key] = [
-                        'name' => $ingredient->name,
-                        'quantity' => 0,
-                        'unit' => $ingredient->unit,
-                        'unit_price' => (int) $ingredient->estimated_unit_price,
-                        'subtotal' => 0,
-                    ];
-                }
+                if ($ingredient->shopping_phase === 'fresh_h_minus_1') {
+                    if (! isset($freshAggregated[$key])) {
+                        $freshAggregated[$key] = [
+                            'name' => $ingredient->name,
+                            'quantity' => 0.0,
+                            'unit' => $ingredient->unit,
+                            'unit_price' => (int) $ingredient->estimated_unit_price,
+                            'subtotal' => 0,
+                        ];
+                    }
 
-                $aggregated[$phase][$key]['quantity'] += $roundedQty;
-                $aggregated[$phase][$key]['subtotal'] = (int) round(
-                    $aggregated[$phase][$key]['quantity'] * $aggregated[$phase][$key]['unit_price']
-                );
+                    $freshAggregated[$key]['quantity'] += $roundedQty;
+                    $freshAggregated[$key]['subtotal'] = (int) round(
+                        $freshAggregated[$key]['quantity'] * $freshAggregated[$key]['unit_price']
+                    );
+                } else {
+                    if (! isset($dryAggregated[$key])) {
+                        $dryAggregated[$key] = [
+                            'name' => $ingredient->name,
+                            'quantity' => 0.0,
+                            'unit' => $ingredient->unit,
+                            'unit_price' => (int) $ingredient->estimated_unit_price,
+                            'subtotal' => 0,
+                        ];
+                    }
+
+                    $dryAggregated[$key]['quantity'] += $roundedQty;
+                    $dryAggregated[$key]['subtotal'] = (int) round(
+                        $dryAggregated[$key]['quantity'] * $dryAggregated[$key]['unit_price']
+                    );
+                }
             }
         }
 
-        $dryItems = array_values($aggregated['dry_h_minus_2']);
-        $freshItems = array_values($aggregated['fresh_h_minus_1']);
+        $dryItems = array_values($dryAggregated);
+        $freshItems = array_values($freshAggregated);
 
         $dryTotal = array_sum(array_column($dryItems, 'subtotal'));
         $freshTotal = array_sum(array_column($freshItems, 'subtotal'));
@@ -98,6 +153,9 @@ class PortionCalculatorService
         ];
     }
 
+    /**
+     * @return CateringCalculation
+     */
     protected function calculateCateringMode(int $targetPortions, ?int $pricePerPax): array
     {
         $buffetPortions = (int) ceil($targetPortions * 0.60);
@@ -128,6 +186,9 @@ class PortionCalculatorService
         return ceil($qty * 2) / 2;
     }
 
+    /**
+     * @param  SelfCookCalculation  $result
+     */
     public function formatWhatsAppSummary(array $result): string
     {
         $lines = [

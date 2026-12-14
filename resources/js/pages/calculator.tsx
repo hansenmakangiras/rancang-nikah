@@ -1,7 +1,6 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import {
     ArrowRight,
-    ChefHat,
     CircleDollarSign,
     Clock3,
     CookingPot,
@@ -9,6 +8,15 @@ import {
     Users,
 } from 'lucide-react';
 import { FormEvent, useState } from 'react';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
+import PublicLayout from '@/layouts/public-layout';
+import { dashboard, register } from '@/routes';
 
 type Recipe = {
     id: number;
@@ -83,6 +91,7 @@ export default function Calculator({
     initialCalculation,
     calculateUrl,
 }: Props) {
+    const { auth } = usePage().props;
     const defaultPreset = presets[0];
     const [presetId, setPresetId] = useState(String(defaultPreset?.id ?? ''));
     const [invitationCount, setInvitationCount] = useState('100');
@@ -206,10 +215,7 @@ export default function Calculator({
     const priceError = validationErrors.catering_price_per_pax?.[0];
 
     return (
-        <div
-            className="min-h-screen bg-[#FAF8F5] text-[#1B1C1A]"
-            style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
-        >
+        <PublicLayout>
             <Head title="Kalkulator Dapur dan Katering">
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link
@@ -222,47 +228,15 @@ export default function Calculator({
                     rel="stylesheet"
                 />
             </Head>
-            <header className="border-b border-[#D5CFC4] bg-white">
-                <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-4 sm:px-8">
-                    <Link
-                        href="/"
-                        className="flex items-center gap-3 text-[#0F5132]"
-                    >
-                        <span className="flex size-10 items-center justify-center rounded-xl bg-[#E6F0EB]">
-                            <ChefHat aria-hidden="true" className="size-5" />
-                        </span>
-                        <span className="text-lg font-semibold">
-                            RancangNikah
-                        </span>
-                    </Link>
-                    <nav
-                        aria-label="Navigasi utama"
-                        className="flex items-center gap-3"
-                    >
-                        <Link
-                            href="/login"
-                            className="rounded-lg px-4 py-2 text-sm font-semibold text-[#4A4E4B] transition hover:bg-[#F5F2EC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132]"
-                        >
-                            Masuk
-                        </Link>
-                        <Link
-                            href="/register"
-                            className="rounded-lg bg-[#0F5132] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0A3622] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132]"
-                        >
-                            Buat akun
-                        </Link>
-                    </nav>
-                </div>
-            </header>
 
-            <main className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 sm:py-10">
+            <div className="mx-auto max-w-7xl px-6 py-8 sm:py-10">
                 <div className="mb-7 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
                     <div>
-                        <p className="mb-2 text-sm font-semibold tracking-wide text-[#775A19]">
+                        <p className="mb-2 text-sm font-semibold tracking-wide text-[#775A19] dark:text-[#C5A059]">
                             PERENCANAAN KONSUMSI
                         </p>
                         <h1
-                            className="text-3xl font-semibold tracking-tight sm:text-4xl"
+                            className="text-3xl font-semibold tracking-tight text-[#1B1C1A] sm:text-4xl dark:text-[#F5F2EC]"
                             style={{
                                 fontFamily:
                                     '"Playfair Display", Georgia, serif',
@@ -270,30 +244,30 @@ export default function Calculator({
                         >
                             Kalkulator Dapur (Saro) &amp; Katering
                         </h1>
-                        <p className="mt-2 max-w-2xl text-sm leading-6 text-[#4A4E4B] sm:text-base">
+                        <p className="mt-2 max-w-2xl text-sm leading-6 text-[#4A4E4B] sm:text-base dark:text-[#D1D5D1]">
                             Hitung kebutuhan bahan atau pembagian porsi dari
                             jumlah undangan. Sesuaikan estimasi biaya dengan
                             harga yang Anda miliki.
                         </p>
                     </div>
-                    <div className="flex items-center gap-2 rounded-xl border border-[#D5CFC4] bg-white px-4 py-3 text-sm text-[#4A4E4B]">
+                    <div className="flex items-center gap-2 rounded-xl border border-[#D5CFC4] bg-white px-4 py-3 text-sm text-[#4A4E4B] dark:border-[#484B47] dark:bg-[#222622] dark:text-[#D1D5D1]">
                         <Users
                             aria-hidden="true"
-                            className="size-4 text-[#0F5132]"
+                            className="size-4 text-[#0F5132] dark:text-[#B9D2C3]"
                         />
                         <span>Faktor tamu:</span>
-                        <strong className="font-mono text-[#0F5132]">
+                        <strong className="font-mono text-[#0F5132] dark:text-[#B9D2C3]">
                             {multiplier.toLocaleString('id-ID')}×
                         </strong>
                     </div>
                 </div>
 
                 {presets.length === 0 ? (
-                    <section className="rounded-2xl border border-[#D5CFC4] bg-white p-8 text-center">
-                        <h2 className="text-xl font-semibold">
+                    <section className="rounded-2xl border border-[#D5CFC4] bg-white p-8 text-center dark:border-[#484B47] dark:bg-[#222622]">
+                        <h2 className="text-xl font-semibold text-[#1B1C1A] dark:text-[#F5F2EC]">
                             Kalkulator belum tersedia
                         </h2>
-                        <p className="mt-2 text-sm text-[#4A4E4B]">
+                        <p className="mt-2 text-sm text-[#4A4E4B] dark:text-[#D1D5D1]">
                             Preset menu belum tersedia. Silakan coba kembali
                             setelah data kalkulator disiapkan.
                         </p>
@@ -302,30 +276,30 @@ export default function Calculator({
                     <div className="grid items-start gap-6 lg:grid-cols-[minmax(300px,0.82fr)_minmax(0,1.18fr)]">
                         <form
                             onSubmit={submitCalculation}
-                            className="rounded-2xl border border-[#D5CFC4] bg-white p-5 shadow-sm sm:p-6"
+                            className="rounded-2xl border border-[#D5CFC4] bg-white p-5 shadow-sm sm:p-6 dark:border-[#484B47] dark:bg-[#222622]"
                         >
                             <div className="mb-6 flex items-center gap-3">
-                                <span className="flex size-10 items-center justify-center rounded-xl bg-[#E6F0EB] text-[#0F5132]">
+                                <span className="flex size-10 items-center justify-center rounded-xl bg-[#E6F0EB] text-[#0F5132] dark:bg-[#25372C] dark:text-[#B9D2C3]">
                                     <CookingPot
                                         aria-hidden="true"
                                         className="size-5"
                                     />
                                 </span>
                                 <div>
-                                    <h2 className="font-semibold">
+                                    <h2 className="font-semibold text-[#1B1C1A] dark:text-[#F5F2EC]">
                                         Atur kebutuhan
                                     </h2>
-                                    <p className="text-sm text-[#737874]">
+                                    <p className="text-sm text-[#646A65] dark:text-[#B8BEB8]">
                                         Ubah pilihan lalu hitung ulang.
                                     </p>
                                 </div>
                             </div>
 
                             <fieldset className="mb-6">
-                                <legend className="mb-2 text-sm font-semibold">
+                                <legend className="mb-2 text-sm font-semibold text-[#1B1C1A] dark:text-[#F5F2EC]">
                                     Mode konsumsi
                                 </legend>
-                                <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#F5F2EC] p-1">
+                                <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#F5F2EC] p-1 dark:bg-[#292D29]">
                                     <button
                                         type="button"
                                         aria-pressed={mode === 'self_cook'}
@@ -333,7 +307,7 @@ export default function Calculator({
                                             setMode('self_cook');
                                             clearCalculation();
                                         }}
-                                        className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132] ${mode === 'self_cook' ? 'bg-[#0F5132] text-white shadow-sm' : 'text-[#4A4E4B] hover:bg-white'}`}
+                                        className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132] ${mode === 'self_cook' ? 'bg-[#0F5132] text-white shadow-sm' : 'text-[#4A4E4B] hover:bg-white dark:text-[#D1D5D1] dark:hover:bg-[#222622]'}`}
                                     >
                                         Masak sendiri (Saro)
                                     </button>
@@ -344,7 +318,7 @@ export default function Calculator({
                                             setMode('catering');
                                             clearCalculation();
                                         }}
-                                        className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132] ${mode === 'catering' ? 'bg-[#0F5132] text-white shadow-sm' : 'text-[#4A4E4B] hover:bg-white'}`}
+                                        className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132] ${mode === 'catering' ? 'bg-[#0F5132] text-white shadow-sm' : 'text-[#4A4E4B] hover:bg-white dark:text-[#D1D5D1] dark:hover:bg-[#222622]'}`}
                                     >
                                         Katering
                                     </button>
@@ -355,31 +329,34 @@ export default function Calculator({
                                 <div className="grid gap-2">
                                     <label
                                         htmlFor="preset"
-                                        className="text-sm font-semibold"
+                                        className="text-sm font-semibold text-[#1B1C1A] dark:text-[#F5F2EC]"
                                     >
                                         Konsep / preset
                                     </label>
-                                    <select
-                                        id="preset"
+                                    <Select
                                         value={presetId}
-                                        onChange={(event) =>
-                                            handlePresetChange(
-                                                event.target.value,
-                                            )
-                                        }
-                                        className="h-11 rounded-lg border border-[#D5CFC4] bg-white px-3 text-sm outline-none focus:border-[#0F5132] focus:ring-2 focus:ring-[#0F5132]/20"
+                                        onValueChange={handlePresetChange}
                                     >
-                                        {presets.map((preset) => (
-                                            <option
-                                                key={preset.id}
-                                                value={preset.id}
-                                            >
-                                                {preset.name}
-                                            </option>
-                                        ))}
-                                    </select>
+                                        <SelectTrigger
+                                            id="preset"
+                                            size="lg"
+                                            className="w-full"
+                                        >
+                                            <SelectValue placeholder="Pilih konsep / preset" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {presets.map((preset) => (
+                                                <SelectItem
+                                                    key={preset.id}
+                                                    value={String(preset.id)}
+                                                >
+                                                    {preset.name}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
                                     {presetError && (
-                                        <p className="text-sm text-[#BA1A1A]">
+                                        <p className="text-sm text-[#BA1A1A] dark:text-[#FFB4AB]">
                                             {presetError}
                                         </p>
                                     )}
@@ -387,7 +364,7 @@ export default function Calculator({
                                 <div className="grid gap-2">
                                     <label
                                         htmlFor="invitation-count"
-                                        className="text-sm font-semibold"
+                                        className="text-sm font-semibold text-[#1B1C1A] dark:text-[#F5F2EC]"
                                     >
                                         Undangan disebar
                                     </label>
@@ -404,28 +381,28 @@ export default function Calculator({
                                             );
                                             clearCalculation();
                                         }}
-                                        className="h-11 rounded-lg border border-[#D5CFC4] px-3 font-mono text-sm outline-none focus:border-[#0F5132] focus:ring-2 focus:ring-[#0F5132]/20"
+                                        className="h-11 rounded-lg border border-[#D5CFC4] bg-white px-3 font-mono text-sm text-[#1B1C1A] outline-none focus:border-[#0F5132] focus:ring-2 focus:ring-[#0F5132]/20 dark:border-[#6A706A] dark:bg-[#1B1E1B] dark:text-[#F5F2EC]"
                                     />
                                     {invitationError && (
-                                        <p className="text-sm text-[#BA1A1A]">
+                                        <p className="text-sm text-[#BA1A1A] dark:text-[#FFB4AB]">
                                             {invitationError}
                                         </p>
                                     )}
                                 </div>
                             </div>
 
-                            <div className="mb-6 flex items-center justify-between rounded-xl bg-[#E6F0EB] px-4 py-3">
-                                <span className="text-sm text-[#0A3622]">
+                            <div className="mb-6 flex items-center justify-between rounded-xl bg-[#E6F0EB] px-4 py-3 dark:bg-[#25372C]">
+                                <span className="text-sm text-[#0A3622] dark:text-[#D5E6DA]">
                                     Perkiraan porsi
                                 </span>
-                                <strong className="font-mono text-lg text-[#0F5132]">
+                                <strong className="font-mono text-lg text-[#0F5132] dark:text-[#B9D2C3]">
                                     {liveTargetPortions.toLocaleString('id-ID')}
                                 </strong>
                             </div>
 
                             {mode === 'self_cook' ? (
                                 <fieldset className="mb-6">
-                                    <legend className="mb-3 text-sm font-semibold">
+                                    <legend className="mb-3 text-sm font-semibold text-[#1B1C1A] dark:text-[#F5F2EC]">
                                         Pilih menu
                                     </legend>
                                     <div className="grid gap-2">
@@ -439,7 +416,7 @@ export default function Calculator({
                                                 return (
                                                     <label
                                                         key={recipe.id}
-                                                        className={`flex cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 transition ${checked ? 'border-[#0F5132]/40 bg-[#E6F0EB]/60' : 'border-[#D5CFC4] hover:bg-[#F5F2EC]'}`}
+                                                        className={`flex cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 transition ${checked ? 'border-[#0F5132]/40 bg-[#E6F0EB]/60 dark:border-[#C5A059]/60 dark:bg-[#25372C]' : 'border-[#D5CFC4] hover:bg-[#F5F2EC] dark:border-[#484B47] dark:hover:bg-[#292D29]'}`}
                                                     >
                                                         <input
                                                             type="checkbox"
@@ -452,10 +429,10 @@ export default function Calculator({
                                                             className="mt-0.5 size-4 rounded border-[#737874] accent-[#0F5132] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132]"
                                                         />
                                                         <span className="min-w-0">
-                                                            <span className="block text-sm font-medium">
+                                                            <span className="block text-sm font-medium text-[#1B1C1A] dark:text-[#F5F2EC]">
                                                                 {recipe.name}
                                                             </span>
-                                                            <span className="mt-0.5 block text-xs text-[#737874]">
+                                                            <span className="mt-0.5 block text-xs text-[#646A65] dark:text-[#B8BEB8]">
                                                                 Takaran dasar{' '}
                                                                 {recipe.base_portions.toLocaleString(
                                                                     'id-ID',
@@ -471,7 +448,7 @@ export default function Calculator({
                                     {validationErrors[
                                         'selected_recipe_ids.0'
                                     ]?.[0] && (
-                                        <p className="mt-2 text-sm text-[#BA1A1A]">
+                                        <p className="mt-2 text-sm text-[#BA1A1A] dark:text-[#FFB4AB]">
                                             {
                                                 validationErrors[
                                                     'selected_recipe_ids.0'
@@ -484,15 +461,15 @@ export default function Calculator({
                                 <div className="mb-6 grid gap-2">
                                     <label
                                         htmlFor="catering-price"
-                                        className="text-sm font-semibold"
+                                        className="text-sm font-semibold text-[#1B1C1A] dark:text-[#F5F2EC]"
                                     >
                                         Estimasi biaya katering per porsi{' '}
-                                        <span className="font-normal text-[#737874]">
+                                        <span className="font-normal text-[#646A65] dark:text-[#B8BEB8]">
                                             (opsional)
                                         </span>
                                     </label>
-                                    <div className="flex h-11 items-center rounded-lg border border-[#D5CFC4] focus-within:border-[#0F5132] focus-within:ring-2 focus-within:ring-[#0F5132]/20">
-                                        <span className="pl-3 text-sm text-[#737874]">
+                                    <div className="flex h-11 items-center rounded-lg border border-[#D5CFC4] bg-white focus-within:border-[#0F5132] focus-within:ring-2 focus-within:ring-[#0F5132]/20 dark:border-[#6A706A] dark:bg-[#1B1E1B]">
+                                        <span className="pl-3 text-sm text-[#646A65] dark:text-[#B8BEB8]">
                                             Rp
                                         </span>
                                         <input
@@ -507,15 +484,15 @@ export default function Calculator({
                                                 clearCalculation();
                                             }}
                                             placeholder="Isi dari penawaran vendor"
-                                            className="h-full min-w-0 flex-1 border-0 bg-transparent px-2 text-sm outline-none focus:ring-0"
+                                            className="h-full min-w-0 flex-1 border-0 bg-transparent px-2 text-sm text-[#1B1C1A] outline-none focus:ring-0 dark:text-[#F5F2EC]"
                                         />
                                     </div>
-                                    <p className="text-xs leading-5 text-[#737874]">
+                                    <p className="text-xs leading-5 text-[#646A65] dark:text-[#B8BEB8]">
                                         Total biaya hanya dihitung jika Anda
                                         memasukkan nominal dari vendor.
                                     </p>
                                     {priceError && (
-                                        <p className="text-sm text-[#BA1A1A]">
+                                        <p className="text-sm text-[#BA1A1A] dark:text-[#FFB4AB]">
                                             {priceError}
                                         </p>
                                     )}
@@ -525,7 +502,7 @@ export default function Calculator({
                             {errorMessage && (
                                 <p
                                     role="alert"
-                                    className="mb-4 rounded-lg bg-[#FFDAD6] px-3 py-2 text-sm text-[#93000A]"
+                                    className="mb-4 rounded-lg bg-[#FFDAD6] px-3 py-2 text-sm text-[#93000A] dark:bg-[#551E22] dark:text-[#FFEDEC]"
                                 >
                                     {errorMessage}
                                 </p>
@@ -568,18 +545,18 @@ export default function Calculator({
                                         {selectedPreset?.name ?? 'Pilih preset'}
                                     </p>
                                 </article>
-                                <article className="rounded-2xl border border-[#D5CFC4] bg-white p-5 shadow-sm sm:p-6">
-                                    <div className="flex items-center gap-2 text-sm text-[#4A4E4B]">
+                                <article className="rounded-2xl border border-[#D5CFC4] bg-white p-5 shadow-sm sm:p-6 dark:border-[#484B47] dark:bg-[#222622]">
+                                    <div className="flex items-center gap-2 text-sm text-[#4A4E4B] dark:text-[#D1D5D1]">
                                         <CircleDollarSign
                                             aria-hidden="true"
-                                            className="size-4 text-[#775A19]"
+                                            className="size-4 text-[#775A19] dark:text-[#C5A059]"
                                         />
                                         Estimasi biaya
                                     </div>
-                                    <p className="mt-3 text-2xl font-semibold text-[#0F5132]">
+                                    <p className="mt-3 text-2xl font-semibold text-[#0F5132] dark:text-[#B9D2C3]">
                                         {getEstimatedCostLabel()}
                                     </p>
-                                    <p className="mt-1 text-xs leading-5 text-[#737874]">
+                                    <p className="mt-1 text-xs leading-5 text-[#646A65] dark:text-[#B8BEB8]">
                                         {mode === 'self_cook'
                                             ? 'Mengikuti estimasi contoh bahan, bukan harga pasar terkini.'
                                             : 'Masukkan biaya per porsi dari penawaran vendor.'}
@@ -588,28 +565,28 @@ export default function Calculator({
                             </div>
 
                             {mode === 'catering' ? (
-                                <div className="rounded-2xl border border-[#D5CFC4] bg-white p-5 shadow-sm sm:p-6">
+                                <div className="rounded-2xl border border-[#D5CFC4] bg-white p-5 shadow-sm sm:p-6 dark:border-[#484B47] dark:bg-[#222622]">
                                     <div className="mb-5 flex items-center justify-between gap-3">
                                         <div>
-                                            <h2 className="font-semibold">
+                                            <h2 className="font-semibold text-[#1B1C1A] dark:text-[#F5F2EC]">
                                                 Pembagian porsi katering
                                             </h2>
-                                            <p className="mt-1 text-sm text-[#737874]">
+                                            <p className="mt-1 text-sm text-[#646A65] dark:text-[#B8BEB8]">
                                                 Rasio awal sesuai PRD: 60%
                                                 buffet dan 40% gubukan.
                                             </p>
                                         </div>
                                         <ShoppingBasket
                                             aria-hidden="true"
-                                            className="size-5 shrink-0 text-[#0F5132]"
+                                            className="size-5 shrink-0 text-[#0F5132] dark:text-[#B9D2C3]"
                                         />
                                     </div>
                                     <div className="grid gap-3 sm:grid-cols-2">
-                                        <div className="rounded-xl bg-[#E6F0EB] p-4">
-                                            <p className="text-sm text-[#4A4E4B]">
+                                        <div className="rounded-xl bg-[#E6F0EB] p-4 dark:bg-[#25372C]">
+                                            <p className="text-sm text-[#4A4E4B] dark:text-[#D5E6DA]">
                                                 Buffet utama · 60%
                                             </p>
-                                            <p className="mt-2 font-mono text-2xl font-semibold text-[#0F5132]">
+                                            <p className="mt-2 font-mono text-2xl font-semibold text-[#0F5132] dark:text-[#B9D2C3]">
                                                 {(
                                                     calculation?.allocation
                                                         ?.buffet_portions ??
@@ -619,15 +596,15 @@ export default function Calculator({
                                                     )
                                                 ).toLocaleString('id-ID')}
                                             </p>
-                                            <p className="mt-1 text-xs text-[#4A4E4B]">
+                                            <p className="mt-1 text-xs text-[#4A4E4B] dark:text-[#D1D5D1]">
                                                 porsi
                                             </p>
                                         </div>
-                                        <div className="rounded-xl bg-[#FFEFD7] p-4">
-                                            <p className="text-sm text-[#4A4E4B]">
+                                        <div className="rounded-xl bg-[#FFEFD7] p-4 dark:bg-[#3A3325]">
+                                            <p className="text-sm text-[#4A4E4B] dark:text-[#F0D9A5]">
                                                 Gubukan / stall · 40%
                                             </p>
-                                            <p className="mt-2 font-mono text-2xl font-semibold text-[#775A19]">
+                                            <p className="mt-2 font-mono text-2xl font-semibold text-[#775A19] dark:text-[#F0D9A5]">
                                                 {(
                                                     calculation?.allocation
                                                         ?.stall_portions ??
@@ -638,20 +615,20 @@ export default function Calculator({
                                                         )
                                                 ).toLocaleString('id-ID')}
                                             </p>
-                                            <p className="mt-1 text-xs text-[#4A4E4B]">
+                                            <p className="mt-1 text-xs text-[#4A4E4B] dark:text-[#D1D5D1]">
                                                 porsi keseluruhan
                                             </p>
                                         </div>
                                     </div>
                                 </div>
                             ) : (
-                                <div className="rounded-2xl border border-[#D5CFC4] bg-white p-5 shadow-sm sm:p-6">
+                                <div className="rounded-2xl border border-[#D5CFC4] bg-white p-5 shadow-sm sm:p-6 dark:border-[#484B47] dark:bg-[#222622]">
                                     <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                                         <div>
-                                            <h2 className="font-semibold">
+                                            <h2 className="font-semibold text-[#1B1C1A] dark:text-[#F5F2EC]">
                                                 Daftar belanja
                                             </h2>
-                                            <p className="mt-1 text-sm text-[#737874]">
+                                            <p className="mt-1 text-sm text-[#646A65] dark:text-[#B8BEB8]">
                                                 Estimasi harga contoh. Sesuaikan
                                                 dengan harga pasar setempat.
                                             </p>
@@ -661,10 +638,23 @@ export default function Calculator({
                                                 href={`https://wa.me/?text=${encodeURIComponent(calculation.whatsapp_text)}`}
                                                 target="_blank"
                                                 rel="noreferrer"
-                                                className="rounded-lg border border-[#0F5132]/30 px-3 py-2 text-sm font-semibold text-[#0F5132] transition hover:bg-[#E6F0EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132]"
+                                                className="rounded-lg border border-[#0F5132]/30 px-3 py-2 text-sm font-semibold text-[#0F5132] transition hover:bg-[#E6F0EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132] dark:border-[#B9D2C3]/40 dark:text-[#B9D2C3] dark:hover:bg-[#25372C]"
                                             >
                                                 Bagikan ringkasan
                                             </a>
+                                        )}
+                                        {calculation?.mode === 'self_cook' && (
+                                            <Link
+                                                href={
+                                                    auth.user
+                                                        ? dashboard()
+                                                        : register()
+                                                }
+                                                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#0F5132] px-3 py-2 text-sm font-semibold text-[#0F5132] transition hover:bg-[#E6F0EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132] dark:border-[#C5A059] dark:text-[#D5E6DA] dark:hover:bg-[#25372C]"
+                                            >
+                                                Simpan acara untuk akses PDF
+                                                Paket Komplit
+                                            </Link>
                                         )}
                                     </div>
 
@@ -695,7 +685,7 @@ export default function Calculator({
                                                 onClick={() =>
                                                     setActivePhase(phase)
                                                 }
-                                                className={`rounded-lg px-3 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132] ${activePhase === phase ? 'bg-[#E6F0EB] text-[#0F5132]' : 'bg-[#F5F2EC] text-[#4A4E4B] hover:bg-[#EFECE4]'}`}
+                                                className={`rounded-lg px-3 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5132] ${activePhase === phase ? 'bg-[#E6F0EB] text-[#0F5132] dark:bg-[#0F5132] dark:text-white' : 'bg-[#F5F2EC] text-[#4A4E4B] hover:bg-[#EFECE4] dark:bg-[#292D29] dark:text-[#D1D5D1] dark:hover:bg-[#323732]'}`}
                                             >
                                                 {label}
                                             </button>
@@ -704,11 +694,11 @@ export default function Calculator({
 
                                     <div
                                         role="tabpanel"
-                                        className="overflow-x-auto rounded-xl border border-[#D5CFC4]"
+                                        className="overflow-x-auto rounded-xl border border-[#D5CFC4] dark:border-[#484B47]"
                                     >
                                         {activeShoppingPhase?.items.length ? (
                                             <table className="w-full min-w-[500px] text-left text-sm">
-                                                <thead className="bg-[#F5F2EC] text-xs tracking-wide text-[#4A4E4B] uppercase">
+                                                <thead className="bg-[#F5F2EC] text-xs tracking-wide text-[#4A4E4B] uppercase dark:bg-[#292D29] dark:text-[#D1D5D1]">
                                                     <tr>
                                                         <th
                                                             scope="col"
@@ -730,25 +720,26 @@ export default function Calculator({
                                                         </th>
                                                     </tr>
                                                 </thead>
-                                                <tbody className="divide-y divide-[#D5CFC4]">
+                                                <tbody className="divide-y divide-[#D5CFC4] dark:divide-[#484B47]">
                                                     {activeShoppingPhase.items.map(
                                                         (item) => (
                                                             <tr
                                                                 key={`${item.name}-${item.unit}`}
+                                                                className="hover:bg-[#FAF8F5] dark:hover:bg-[#292D29]/60"
                                                             >
                                                                 <th
                                                                     scope="row"
-                                                                    className="px-4 py-3 font-medium"
+                                                                    className="px-4 py-3 font-medium text-[#1B1C1A] dark:text-[#F5F2EC]"
                                                                 >
                                                                     {item.name}
                                                                 </th>
-                                                                <td className="px-4 py-3 font-mono text-xs">
+                                                                <td className="px-4 py-3 font-mono text-xs text-[#4A4E4B] dark:text-[#D1D5D1]">
                                                                     {quantityFormat.format(
                                                                         item.quantity,
                                                                     )}{' '}
                                                                     {item.unit}
                                                                 </td>
-                                                                <td className="px-4 py-3 text-right font-mono text-xs">
+                                                                <td className="px-4 py-3 text-right font-mono text-xs text-[#1B1C1A] dark:text-[#F5F2EC]">
                                                                     {currency.format(
                                                                         item.subtotal,
                                                                     )}
@@ -757,16 +748,16 @@ export default function Calculator({
                                                         ),
                                                     )}
                                                 </tbody>
-                                                <tfoot className="bg-[#F5F2EC]">
+                                                <tfoot className="bg-[#F5F2EC] dark:bg-[#292D29]">
                                                     <tr>
                                                         <th
                                                             scope="row"
                                                             colSpan={2}
-                                                            className="px-4 py-3 text-sm font-semibold"
+                                                            className="px-4 py-3 text-sm font-semibold text-[#1B1C1A] dark:text-[#F5F2EC]"
                                                         >
                                                             Subtotal fase
                                                         </th>
-                                                        <td className="px-4 py-3 text-right font-mono text-sm font-semibold">
+                                                        <td className="px-4 py-3 text-right font-mono text-sm font-semibold text-[#0F5132] dark:text-[#B9D2C3]">
                                                             {currency.format(
                                                                 activeShoppingPhase.subtotal,
                                                             )}
@@ -778,13 +769,13 @@ export default function Calculator({
                                             <div className="px-4 py-10 text-center">
                                                 <ShoppingBasket
                                                     aria-hidden="true"
-                                                    className="mx-auto size-6 text-[#737874]"
+                                                    className="mx-auto size-6 text-[#646A65] dark:text-[#B8BEB8]"
                                                 />
-                                                <p className="mt-2 text-sm font-medium">
+                                                <p className="mt-2 text-sm font-medium text-[#1B1C1A] dark:text-[#F5F2EC]">
                                                     Belum ada bahan untuk
                                                     ditampilkan
                                                 </p>
-                                                <p className="mt-1 text-sm text-[#737874]">
+                                                <p className="mt-1 text-sm text-[#646A65] dark:text-[#B8BEB8]">
                                                     Pilih menu, lalu hitung
                                                     kebutuhan.
                                                 </p>
@@ -794,7 +785,7 @@ export default function Calculator({
                                 </div>
                             )}
 
-                            <p className="flex items-start gap-2 px-1 text-xs leading-5 text-[#737874]">
+                            <p className="flex items-start gap-2 px-1 text-xs leading-5 text-[#646A65] dark:text-[#B8BEB8]">
                                 <Clock3
                                     aria-hidden="true"
                                     className="mt-0.5 size-4 shrink-0"
@@ -806,22 +797,7 @@ export default function Calculator({
                         </section>
                     </div>
                 )}
-            </main>
-
-            <footer className="border-t border-[#D5CFC4] bg-white">
-                <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-5 text-sm text-[#737874] sm:flex-row sm:items-center sm:justify-between sm:px-8">
-                    <span>
-                        RancangNikah · Perencanaan acara dalam satu tempat
-                    </span>
-                    <Link
-                        href="/"
-                        className="inline-flex items-center gap-1 font-semibold text-[#0F5132] hover:underline"
-                    >
-                        Kembali ke beranda{' '}
-                        <ArrowRight aria-hidden="true" className="size-4" />
-                    </Link>
-                </div>
-            </footer>
-        </div>
+            </div>
+        </PublicLayout>
     );
 }

@@ -9,10 +9,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            if (!Schema::hasColumn('users', 'role')) {
+            if (! Schema::hasColumn('users', 'role')) {
                 $table->enum('role', ['admin', 'user', 'partner_b2b'])->default('user')->after('email');
             }
-            if (!Schema::hasColumn('users', 'plan_type')) {
+            if (! Schema::hasColumn('users', 'plan_type')) {
                 $table->enum('plan_type', ['free', 'complete_event', 'partner_monthly'])->default('free')->after('role');
             }
         });

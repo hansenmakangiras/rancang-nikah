@@ -1,14 +1,16 @@
 # Implementasi Kode Inti Backend — RancangNikah (Laravel + Inertia React + Filament + Browsershot)
 
 Dokumen ini berisi kode lengkap yang siap dipasang pada proyek Laravel Anda:
+
 1. **Database Migration** (Struktur multi-adat modular).
 2. **Database Seeder** (Data awal resep masakan & prosesi adat Bugis-Makassar serta Modern).
 3. **`PortionCalculatorService` & Controller Inertia** (Mesin kalkulator belanja dapur H-2/H-1 & katering).
-4. **`InvitationPdfService` & Blade Print View 2-Up A4** (Generator undangan cetak siap *print* dengan *crop marks* & QR Code SVG).
+4. **`InvitationPdfService` & Blade Print View 2-Up A4** (Generator undangan cetak siap _print_ dengan _crop marks_ & QR Code SVG).
 
 ---
 
 ## 1. Prasyarat Paket Composer
+
 Pastikan paket berikut sudah terpasang di proyek Laravel (Starter Kit Inertia React + Filament):
 
 ```bash
@@ -18,6 +20,7 @@ composer require spatie/laravel-browsershot simplesoftwareio/simple-qrcode
 ---
 
 ## 2. Database Migration
+
 Buat file migrasi baru: `database/migrations/2026_01_01_000001_create_rancang_nikah_tables.php`
 
 ```php
@@ -184,6 +187,7 @@ return new class extends Migration
 ---
 
 ## 3. Database Seeder (Data Akurat Bugis-Makassar & Modern)
+
 Buat file `database/seeders/RancangNikahSeeder.php` dan panggil dari `DatabaseSeeder.php`.
 
 ```php
@@ -329,6 +333,7 @@ class RancangNikahSeeder extends Seeder
 ---
 
 ## 4. `PortionCalculatorService` & Controller Inertia
+
 Buat service `app/Services/PortionCalculatorService.php` untuk menghitung takaran bahan baku dapur maupun rasio katering modern secara otomatis.
 
 ```php
@@ -556,225 +561,249 @@ class InvitationPdfService
 ```html
 <!DOCTYPE html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Undangan Cetak 2-Up A4 - {{ $project->groom_nickname }} & {{ $project->bride_nickname }}</title>
-    <style>
-        @page {
-            size: A4 portrait;
-            margin: 6mm;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            font-family: 'Georgia', serif;
-            background: #ffffff;
-            color: #2b1d16;
-            width: 198mm;
-            height: 285mm;
-        }
-        /* Grid 2 kolom berdampingan (masing-masing lebar ~98mm x tinggi 282mm, atau bisa dibagi atas-bawah) */
-        .sheet-grid {
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-            width: 100%;
-            height: 100%;
-        }
-        .card-slot {
-            width: 48.8%;
-            height: 100%;
-            border: 1px dashed #9ca3af; /* Garis bantu potong (Crop Marks) */
-            padding: 6mm;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background-color: #faf6f0;
-            position: relative;
-        }
-        .ornament-frame {
-            border: 2px solid #7a1c24;
-            outline: 1px solid #c5a059;
-            outline-offset: 3px;
-            height: 100%;
-            padding: 7mm 5mm;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            text-align: center;
-        }
-        .bismillah {
-            font-size: 11pt;
-            color: #7a1c24;
-            font-weight: bold;
-            margin-bottom: 4px;
-        }
-        .intro-text {
-            font-size: 8.5pt;
-            line-height: 1.4;
-            color: #4a3b32;
-        }
-        .couple-names {
-            margin: 8px 0;
-        }
-        .couple-names h1 {
-            font-size: 15pt;
-            color: #7a1c24;
-            font-weight: bold;
-            line-height: 1.2;
-        }
-        .couple-names .amp {
-            font-size: 13pt;
-            color: #c5a059;
-            margin: 2px 0;
-            font-style: italic;
-        }
-        .parents-text {
-            font-size: 8pt;
-            color: #5c4b41;
-            margin-top: 2px;
-        }
-        .event-box {
-            border-top: 1px solid #c5a059;
-            border-bottom: 1px solid #c5a059;
-            padding: 6px 0;
-            margin: 6px 0;
-        }
-        .event-date {
-            font-size: 10pt;
-            font-weight: bold;
-            color: #7a1c24;
-            text-transform: uppercase;
-        }
-        .event-time {
-            font-size: 8.5pt;
-            margin-top: 3px;
-            line-height: 1.35;
-        }
-        .venue-text {
-            font-size: 8.5pt;
-            margin-top: 4px;
-            font-weight: bold;
-        }
-        .co-hosts {
-            font-size: 7.5pt;
-            line-height: 1.35;
-            color: #3f322b;
-            background: rgba(197, 160, 89, 0.12);
-            padding: 5px;
-            border-radius: 3px;
-        }
-        .co-hosts strong {
-            display: block;
-            color: #7a1c24;
-            margin-bottom: 2px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .qr-footer {
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            margin-top: 6px;
-            padding-top: 5px;
-            border-top: 1px dotted #c5a059;
-        }
-        .qr-item {
-            text-align: center;
-        }
-        .qr-item svg {
-            width: 16mm;
-            height: 16mm;
-        }
-        .qr-label {
-            font-size: 6.5pt;
-            color: #5c4b41;
-            margin-top: 2px;
-            display: block;
-        }
-        .watermark-free {
-            position: absolute;
-            bottom: 2mm;
-            right: 4mm;
-            font-size: 6.5pt;
-            color: #9ca3af;
-        }
-    </style>
-</head>
-<body>
-    <div class="sheet-grid">
-        @for ($copy = 1; $copy <= 2; $copy++)
-        <div class="card-slot">
-            <div class="ornament-frame">
-                <div>
-                    <div class="bismillah">Assalamu’alaikum Warahmatullahi Wabarakatuh</div>
-                    <p class="intro-text">
-                        Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan acara pernikahan putra-putri kami:
-                    </p>
-                </div>
-
-                <div class="couple-names">
-                    <h1>{{ $project->bride_full_name }}</h1>
-                    <p class="parents-text">Putri dari Kel. {{ $project->bride_parents }}</p>
-
-                    <div class="amp">&amp;</div>
-
-                    <h1>{{ $project->groom_full_name }}</h1>
-                    <p class="parents-text">Putra dari Kel. {{ $project->groom_parents }}</p>
-                </div>
-
-                <div class="event-box">
-                    <div class="event-date">
-                        {{ \Carbon\Carbon::parse($project->event_date)->translatedFormat('l, d F Y') }}
+    <head>
+        <meta charset="UTF-8" />
+        <title>
+            Undangan Cetak 2-Up A4 - {{ $project->groom_nickname }} & {{
+            $project->bride_nickname }}
+        </title>
+        <style>
+            @page {
+                size: A4 portrait;
+                margin: 6mm;
+            }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                font-family: 'Georgia', serif;
+                background: #ffffff;
+                color: #2b1d16;
+                width: 198mm;
+                height: 285mm;
+            }
+            /* Grid 2 kolom berdampingan (masing-masing lebar ~98mm x tinggi 282mm, atau bisa dibagi atas-bawah) */
+            .sheet-grid {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                width: 100%;
+                height: 100%;
+            }
+            .card-slot {
+                width: 48.8%;
+                height: 100%;
+                border: 1px dashed #9ca3af; /* Garis bantu potong (Crop Marks) */
+                padding: 6mm;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                background-color: #faf6f0;
+                position: relative;
+            }
+            .ornament-frame {
+                border: 2px solid #7a1c24;
+                outline: 1px solid #c5a059;
+                outline-offset: 3px;
+                height: 100%;
+                padding: 7mm 5mm;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                text-align: center;
+            }
+            .bismillah {
+                font-size: 11pt;
+                color: #7a1c24;
+                font-weight: bold;
+                margin-bottom: 4px;
+            }
+            .intro-text {
+                font-size: 8.5pt;
+                line-height: 1.4;
+                color: #4a3b32;
+            }
+            .couple-names {
+                margin: 8px 0;
+            }
+            .couple-names h1 {
+                font-size: 15pt;
+                color: #7a1c24;
+                font-weight: bold;
+                line-height: 1.2;
+            }
+            .couple-names .amp {
+                font-size: 13pt;
+                color: #c5a059;
+                margin: 2px 0;
+                font-style: italic;
+            }
+            .parents-text {
+                font-size: 8pt;
+                color: #5c4b41;
+                margin-top: 2px;
+            }
+            .event-box {
+                border-top: 1px solid #c5a059;
+                border-bottom: 1px solid #c5a059;
+                padding: 6px 0;
+                margin: 6px 0;
+            }
+            .event-date {
+                font-size: 10pt;
+                font-weight: bold;
+                color: #7a1c24;
+                text-transform: uppercase;
+            }
+            .event-time {
+                font-size: 8.5pt;
+                margin-top: 3px;
+                line-height: 1.35;
+            }
+            .venue-text {
+                font-size: 8.5pt;
+                margin-top: 4px;
+                font-weight: bold;
+            }
+            .co-hosts {
+                font-size: 7.5pt;
+                line-height: 1.35;
+                color: #3f322b;
+                background: rgba(197, 160, 89, 0.12);
+                padding: 5px;
+                border-radius: 3px;
+            }
+            .co-hosts strong {
+                display: block;
+                color: #7a1c24;
+                margin-bottom: 2px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            .qr-footer {
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                margin-top: 6px;
+                padding-top: 5px;
+                border-top: 1px dotted #c5a059;
+            }
+            .qr-item {
+                text-align: center;
+            }
+            .qr-item svg {
+                width: 16mm;
+                height: 16mm;
+            }
+            .qr-label {
+                font-size: 6.5pt;
+                color: #5c4b41;
+                margin-top: 2px;
+                display: block;
+            }
+            .watermark-free {
+                position: absolute;
+                bottom: 2mm;
+                right: 4mm;
+                font-size: 6.5pt;
+                color: #9ca3af;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="sheet-grid">
+            @for ($copy = 1; $copy <= 2; $copy++)
+            <div class="card-slot">
+                <div class="ornament-frame">
+                    <div>
+                        <div class="bismillah">
+                            Assalamu’alaikum Warahmatullahi Wabarakatuh
+                        </div>
+                        <p class="intro-text">
+                            Dengan memohon rahmat dan ridho Allah SWT, kami
+                            bermaksud menyelenggarakan acara pernikahan
+                            putra-putri kami:
+                        </p>
                     </div>
-                    <div class="event-time">
-                        <strong>Akad Nikah:</strong> {{ $project->akad_time }}<br>
-                        <strong>Resepsi:</strong> {{ $project->reception_time }}
+
+                    <div class="couple-names">
+                        <h1>{{ $project->bride_full_name }}</h1>
+                        <p class="parents-text">
+                            Putri dari Kel. {{ $project->bride_parents }}
+                        </p>
+
+                        <div class="amp">&amp;</div>
+
+                        <h1>{{ $project->groom_full_name }}</h1>
+                        <p class="parents-text">
+                            Putra dari Kel. {{ $project->groom_parents }}
+                        </p>
                     </div>
-                    <div class="venue-text">
-                        Bertempat di: {{ $project->venue_name }}<br>
-                        <span style="font-weight: normal; font-size: 8pt;">{{ $project->venue_address }}</span>
+
+                    <div class="event-box">
+                        <div class="event-date">
+                            {{
+                            \Carbon\Carbon::parse($project->event_date)->translatedFormat('l,
+                            d F Y') }}
+                        </div>
+                        <div class="event-time">
+                            <strong>Akad Nikah:</strong> {{ $project->akad_time
+                            }}<br />
+                            <strong>Resepsi:</strong> {{
+                            $project->reception_time }}
+                        </div>
+                        <div class="venue-text">
+                            Bertempat di: {{ $project->venue_name }}<br />
+                            <span style="font-weight: normal; font-size: 8pt;"
+                                >{{ $project->venue_address }}</span
+                            >
+                        </div>
+                    </div>
+
+                    @if(!empty($project->co_hosts))
+                    <div class="co-hosts">
+                        <strong>Turut Mengundang:</strong>
+                        {{ is_array($project->co_hosts) ? implode(' • ',
+                        $project->co_hosts) : $project->co_hosts }}
+                    </div>
+                    @endif
+
+                    <div>
+                        <p class="intro-text" style="font-size: 7.8pt;">
+                            Merupakan suatu kehormatan dan kebahagiaan bagi kami
+                            apabila Bapak/Ibu/Saudara(i) berkenan hadir
+                            memberikan doa restu.
+                        </p>
+
+                        <div class="qr-footer">
+                            @if($mapsQrSvg)
+                            <div class="qr-item">
+                                {!! $mapsQrSvg !!}
+                                <span class="qr-label">Scan Lokasi Maps</span>
+                            </div>
+                            @endif
+
+                            <div class="qr-item">
+                                {!! $rsvpQrSvg !!}
+                                <span class="qr-label"
+                                    >Undangan Digital &amp; RSVP</span
+                                >
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                @if(!empty($project->co_hosts))
-                <div class="co-hosts">
-                    <strong>Turut Mengundang:</strong>
-                    {{ is_array($project->co_hosts) ? implode(' • ', $project->co_hosts) : $project->co_hosts }}
-                </div>
+                @if(!$project->is_paid)
+                <span class="watermark-free"
+                    >Draft Gratis • RancangNikah.id</span
+                >
                 @endif
-
-                <div>
-                    <p class="intro-text" style="font-size: 7.8pt;">
-                        Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara(i) berkenan hadir memberikan doa restu.
-                    </p>
-
-                    <div class="qr-footer">
-                        @if($mapsQrSvg)
-                        <div class="qr-item">
-                            {!! $mapsQrSvg !!}
-                            <span class="qr-label">Scan Lokasi Maps</span>
-                        </div>
-                        @endif
-
-                        <div class="qr-item">
-                            {!! $rsvpQrSvg !!}
-                            <span class="qr-label">Undangan Digital &amp; RSVP</span>
-                        </div>
-                    </div>
-                </div>
             </div>
-
-            @if(!$project->is_paid)
-                <span class="watermark-free">Draft Gratis • RancangNikah.id</span>
-            @endif
+            @endfor
         </div>
-        @endfor
-    </div>
-</body>
+    </body>
 </html>
 ```
 

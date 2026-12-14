@@ -126,6 +126,9 @@ class RancangNikahSeeder extends Seeder
         }
     }
 
+    /**
+     * @param  list<array<string, mixed>>  $ingredients
+     */
     private function upsertIngredients(Recipe $recipe, array $ingredients): void
     {
         foreach ($ingredients as $ingredient) {

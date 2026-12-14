@@ -1,79 +1,89 @@
 # Master Prompt — Antigravity & Google Stitch
 
 Dokumen ini berisi dua bagian prompt siap pakai:
+
 1. **Bagian 1:** Prompt untuk **Google Stitch** (untuk menghasilkan desain UI/UX lengkap mulai dari Landing Page hingga Dasbor Aplikasi).
-2. **Bagian 2:** System / Master Prompt untuk **Antigravity** (untuk membangun *codebase* full-stack aplikasi berdasarkan desain dan PRD).
+2. **Bagian 2:** System / Master Prompt untuk **Antigravity** (untuk membangun _codebase_ full-stack aplikasi berdasarkan desain dan PRD).
 
 ---
 
 ## BAGIAN 1: Prompt UI/UX untuk Google Stitch
 
-*Salin dan tempelkan prompt berikut ke **Google Stitch** (Anda dapat menjalankannya secara bertahap per halaman atau sekaligus sesuai kebutuhan layar di Stitch).*
+_Salin dan tempelkan prompt berikut ke **Google Stitch** (Anda dapat menjalankannya secara bertahap per halaman atau sekaligus sesuai kebutuhan layar di Stitch)._
 
 ### 1.1 Prompt Desain Landing Page (`Landing Page`)
+
 > **Prompt:**
-> Design a modern, warm, and trustworthy SaaS web application landing page for **"RancangNikah"** — an all-in-one wedding planning platform tailored for both Indonesian Traditional (*Adat*, starting with Bugis-Makassar) and Modern weddings.
+> Design a modern, warm, and trustworthy SaaS web application landing page for **"RancangNikah"** — an all-in-one wedding planning platform tailored for both Indonesian Traditional (_Adat_, starting with Bugis-Makassar) and Modern weddings.
 >
 > **Visual Style & Color Palette:**
+>
 > - Aesthetic: Warm cultural elegance meets clean modern SaaS.
 > - Primary Color: Deep Emerald Green (`#0F5132`) or Rich Maroon (`#7A1C24`) paired with Warm Champagne Gold (`#C5A059`) accents.
-> - Background: Soft Warm Ivory (`#FAF8F5`) and crisp White (`#FFFFFF`) cards with subtle traditional geometric borders (*Lipak Sabbe* / silk weave pattern watermark).
-> - Typography: Elegant Serif (*Playfair Display* or *Cormorant Garamond*) for headings, paired with clean Sans-Serif (*Plus Jakarta Sans* or *Inter*) for UI and body text.
+> - Background: Soft Warm Ivory (`#FAF8F5`) and crisp White (`#FFFFFF`) cards with subtle traditional geometric borders (_Lipak Sabbe_ / silk weave pattern watermark).
+> - Typography: Elegant Serif (_Playfair Display_ or _Cormorant Garamond_) for headings, paired with clean Sans-Serif (_Plus Jakarta Sans_ or _Inter_) for UI and body text.
 >
 > **Sections to Include:**
-> 1. **Navbar:** Logo "RancangNikah", links (*Fitur Utama*, *Kalkulator Gratis*, *Template Undangan*, *Harga*), and CTAs (*Masuk* & *Mulai Rencanakan Gratis*).
-> 2. **Hero Section:** Headline *"Rencanakan Pernikahan Adat & Modern Tanpa Pusing Hitung Ulang"*, subheadline explaining single-input automation for kitchen/catering portions, rundowns, and print-ready + digital invitations. Primary CTA button *"Coba Kalkulator Porsi Gratis"* and a rich dashboard UI preview mockup showing a wedding budget & kitchen shopping list card.
+>
+> 1. **Navbar:** Logo "RancangNikah", links (_Fitur Utama_, _Kalkulator Gratis_, _Template Undangan_, _Harga_), and CTAs (_Masuk_ & _Mulai Rencanakan Gratis_).
+> 2. **Hero Section:** Headline _"Rencanakan Pernikahan Adat & Modern Tanpa Pusing Hitung Ulang"_, subheadline explaining single-input automation for kitchen/catering portions, rundowns, and print-ready + digital invitations. Primary CTA button _"Coba Kalkulator Porsi Gratis"_ and a rich dashboard UI preview mockup showing a wedding budget & kitchen shopping list card.
 > 3. **Interactive Feature Highlight (3 Pillars):**
->    - Card 1: **Kalkulator Dapur (*Saro*) & Katering** (Auto-calculate market ingredients for 300+ guests or buffet/stall splits).
->    - Card 2: **Generator Rundown & Teks MC Otomatis** (Pre-built flows for *Mappettu Ada*, *Mappacci*, *Akad*, *Resepsi*, and Modern receptions).
->    - Card 3: **Undangan Cetak Siap Print (PDF) & Digital** (One-click 2-up A4 print layout with QR Maps + mobile web invitation).
-> 4. **Concept Switcher Preview:** Interactive tabs showing how the app adapts between *"Adat Bugis-Makassar"*, *"Modern / Nasional"*, and *"Hybrid"*.
+>     - Card 1: **Kalkulator Dapur (_Saro_) & Katering** (Auto-calculate market ingredients for 300+ guests or buffet/stall splits).
+>     - Card 2: **Generator Rundown & Teks MC Otomatis** (Pre-built flows for _Mappettu Ada_, _Mappacci_, _Akad_, _Resepsi_, and Modern receptions).
+>     - Card 3: **Undangan Cetak Siap Print (PDF) & Digital** (One-click 2-up A4 print layout with QR Maps + mobile web invitation).
+> 4. **Concept Switcher Preview:** Interactive tabs showing how the app adapts between _"Adat Bugis-Makassar"_, _"Modern / Nasional"_, and _"Hybrid"_.
 > 5. **Pricing Section (Simple & Transparent):**
->    - *Gratis (Rp 0)*: Kalkulator Anggaran & Porsi Dapur.
->    - *Paket Komplit (Rp 89.000 / Sekali Bayar)*: Ekspor PDF Belanja, Teks MC, Undangan Digital + Undangan Cetak Unlimited Revisi (Highlighted as Best Value).
->    - *Mitra Vendor B2B (Rp 149.000 / Bulan)*: Untuk MUA / *Indo Botting* & Percetakan Lokal.
+>     - _Gratis (Rp 0)_: Kalkulator Anggaran & Porsi Dapur.
+>     - _Paket Komplit (Rp 89.000 / Sekali Bayar)_: Ekspor PDF Belanja, Teks MC, Undangan Digital + Undangan Cetak Unlimited Revisi (Highlighted as Best Value).
+>     - _Mitra Vendor B2B (Rp 149.000 / Bulan)_: Untuk MUA / _Indo Botting_ & Percetakan Lokal.
 > 6. **Footer:** Clean footer with cultural motif divider, quick links, and WhatsApp support badge.
 
 ---
 
 ### 1.2 Prompt Desain Halaman Onboarding Wizard (`Onboarding Wizard`)
+
 > **Prompt:**
 > Design a clean, distraction-free multi-step onboarding wizard screen for **"RancangNikah"** with a top progress stepper (`1. Konsep Acara` -> `2. Data Mempelai` -> `3. Jadwal & Lokasi` -> `4. Estimasi Tamu`).
+>
 > - Warm Ivory background (`#FAF8F5`) with a centered white card (`max-width: 720px`), soft shadow, and gold accent borders.
 > - **Step 1 View:** Three selectable visual cards with icons for choosing Wedding Concept: **"Adat Penuh (Bugis-Makassar)"**, **"Modern / Nasional"**, and **"Hybrid (Adat + Modern)"**, plus a toggle for Consumption Mode (**"Masak Sendiri / Gotong Royong"** vs. **"Katering / Gedung"**).
-> - Include a sticky bottom bar with *"Kembali"* and primary emerald/gold button *"Simpan & Lanjut"*, plus a subtle *"Tersimpan otomatis"* indicator.
+> - Include a sticky bottom bar with _"Kembali"_ and primary emerald/gold button _"Simpan & Lanjut"_, plus a subtle _"Tersimpan otomatis"_ indicator.
 
 ---
 
 ### 1.3 Prompt Desain Dasbor Utama & Kalkulator Dapur/Katering (`Main Dashboard & Kitchen Calculator`)
+
 > **Prompt:**
-> Design the main authenticated SaaS dashboard for **"RancangNikah"** using a clean left sidebar navigation (*Ringkasan*, *Anggaran & Kas*, *Kalkulator Dapur/Katering*, *Rundown & Teks MC*, *Undangan Cetak & Digital*, *Buku Tamu / Passolo*) and a spacious main workspace.
-> - **Top Summary KPI Cards (4 cards):** Total Anggaran (*Dui Menre* / Dana Pesta), Target Porsi Tamu (`300 Porsi` dari `120 Undangan`), Status Rundown, and RSVP Terkonfirmasi.
+> Design the main authenticated SaaS dashboard for **"RancangNikah"** using a clean left sidebar navigation (_Ringkasan_, _Anggaran & Kas_, _Kalkulator Dapur/Katering_, _Rundown & Teks MC_, _Undangan Cetak & Digital_, _Buku Tamu / Passolo_) and a spacious main workspace.
+>
+> - **Top Summary KPI Cards (4 cards):** Total Anggaran (_Dui Menre_ / Dana Pesta), Target Porsi Tamu (`300 Porsi` dari `120 Undangan`), Status Rundown, and RSVP Terkonfirmasi.
 > - **Main Interactive Widget (Kalkulator Belanja Dapur Masak Sendiri):**
->   - Menu selector pills (*Toppalada Daging*, *Nasu Likku Ayam*, *Mie Goreng*, *Kue Bosara*).
->   - Structured two-tab shopping list table: **"Belanja Bahan Kering (H-2)"** and **"Belanja Bahan Basah (H-1)"** showing Item Name, Auto-calculated Market Quantity (`18 kg`, `25 ekor`, `5 kg`), and Estimated Cost in Rupiah.
->   - Top-right action buttons: **"Unduh PDF Belanja Pasar"** (Primary) and **"Kirim ke WhatsApp Panitia"** (Green WhatsApp outline button).
+>     - Menu selector pills (_Toppalada Daging_, _Nasu Likku Ayam_, _Mie Goreng_, _Kue Bosara_).
+>     - Structured two-tab shopping list table: **"Belanja Bahan Kering (H-2)"** and **"Belanja Bahan Basah (H-1)"** showing Item Name, Auto-calculated Market Quantity (`18 kg`, `25 ekor`, `5 kg`), and Estimated Cost in Rupiah.
+>     - Top-right action buttons: **"Unduh PDF Belanja Pasar"** (Primary) and **"Kirim ke WhatsApp Panitia"** (Green WhatsApp outline button).
 
 ---
 
 ### 1.4 Prompt Desain Generator Undangan Cetak & Digital (`Invitation Builder & Print Preview`)
+
 > **Prompt:**
 > Design a split-screen Invitation Builder screen for **"RancangNikah"**.
+>
 > - **Left Panel (Controls & Templates):**
->   - Template category tabs: *"Adat Bugis (Lipak Sabbe & Lontara)"* and *"Modern Minimalis"*.
->   - Thumbnail grid of invitation designs.
->   - Toggle switch between **"Versi Cetak (PDF Siap Print)"** and **"Versi Digital (Web Link)"**.
->   - Paper layout selector for print: **"Single Card (A5)"** vs. **"Hemat Kertas: 2-Up dalam 1 Lembar A4 (Dengan Garis Potong)"**.
->   - Quick edit accordion for *"Turut Mengundang"* list and Google Maps link.
+>     - Template category tabs: _"Adat Bugis (Lipak Sabbe & Lontara)"_ and _"Modern Minimalis"_.
+>     - Thumbnail grid of invitation designs.
+>     - Toggle switch between **"Versi Cetak (PDF Siap Print)"** and **"Versi Digital (Web Link)"**.
+>     - Paper layout selector for print: **"Single Card (A5)"** vs. **"Hemat Kertas: 2-Up dalam 1 Lembar A4 (Dengan Garis Potong)"**.
+>     - Quick edit accordion for _"Turut Mengundang"_ list and Google Maps link.
 > - **Right Panel (Live Print-Ready Preview Canvas):**
->   - Realistic paper sheet preview showing two side-by-side traditional Bugis wedding invitations on an A4 sheet with dashed crop marks, gold silk border ornaments, serif typography, and a generated **QR Code Lokasi** at the bottom.
->   - Floating primary CTA button at top right: **"Unduh PDF Siap Cetak (300 DPI)"**.
+>     - Realistic paper sheet preview showing two side-by-side traditional Bugis wedding invitations on an A4 sheet with dashed crop marks, gold silk border ornaments, serif typography, and a generated **QR Code Lokasi** at the bottom.
+>     - Floating primary CTA button at top right: **"Unduh PDF Siap Cetak (300 DPI)"**.
 
 ---
 
 ## BAGIAN 2: Master Prompt untuk Antigravity (Full-Stack Development)
 
-*Salin dan tempelkan prompt ini ke **Antigravity** sebagai instruksi utama pembangunan aplikasi setelah desain UI siap.*
+_Salin dan tempelkan prompt ini ke **Antigravity** sebagai instruksi utama pembangunan aplikasi setelah desain UI siap._
 
 ```text
 You are an expert Full-Stack Software Architect and Senior Product Engineer. Build the MVP v1.0 of "RancangNikah", an all-in-one SaaS wedding planning web application supporting Traditional Indonesian (starting with Bugis-Makassar), Modern, and Hybrid weddings.
@@ -113,3 +123,4 @@ Design the database schema to be modular so new regional traditions (Jawa, Sunda
 2. Build the responsive Landing Page and Multi-Step Onboarding Wizard.
 3. Build the Dashboard with interactive Kitchen/Catering Calculator, Budget/Passolo Tracker, Rundown/MC Editor, and Split-Screen Invitation Builder.
 4. Implement the 2-Up A4 Print PDF export engine and test QR code rendering.
+```

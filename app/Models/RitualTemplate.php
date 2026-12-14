@@ -17,6 +17,7 @@ class RitualTemplate extends Model
         'mc_script_template',
     ];
 
+    /** @return BelongsTo<CulturalPreset, $this> */
     public function culturalPreset(): BelongsTo
     {
         return $this->belongsTo(CulturalPreset::class);

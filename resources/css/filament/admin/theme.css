@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&display=swap');
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* RancangNikah — Warm Cultural Elegance (Admin Panel Theme) */
+
+.fi-body {
+    background-color: #faf8f5;
+    color: #1b1c1a;
+}
+
+.dark .fi-body {
+    background-color: #181a18;
+    color: #f5f2ec;
+}
+
+/* Typography: Playfair Display for editorial headings */
+.fi-header-heading,
+.fi-simple-header-heading,
+.fi-section-header-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.015em;
+}
+
+/* Topbar & Sidebar */
+.fi-topbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #d5cfc4;
+    box-shadow: none;
+}
+
+.dark .fi-topbar {
+    background-color: #1c1f1c;
+    border-bottom-color: #484b47;
+}
+
+.fi-sidebar {
+    background-color: #ffffff;
+    border-inline-end: 1px solid #d5cfc4;
+}
+
+.dark .fi-sidebar {
+    background-color: #1c1f1c;
+    border-inline-end-color: #484b47;
+}
+
+.fi-sidebar-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #efeae0;
+}
+
+.dark .fi-sidebar-header {
+    background-color: #1c1f1c;
+    border-bottom-color: #343834;
+}
+
+.fi-sidebar-group-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #775a19;
+}
+
+.dark .fi-sidebar-group-label {
+    color: #c5a059;
+}
+
+.fi-sidebar-item-active > .fi-sidebar-item-btn {
+    background-color: #0f5132;
+    box-shadow: 0 2px 6px rgba(15, 81, 50, 0.18);
+}
+
+.fi-sidebar-item-active > .fi-sidebar-item-btn .fi-sidebar-item-label,
+.fi-sidebar-item-active > .fi-sidebar-item-btn .fi-icon {
+    color: #ffffff;
+}
+
+.fi-sidebar-item:not(.fi-sidebar-item-active) > .fi-sidebar-item-btn:hover {
+    background-color: #f5f2ec;
+}
+
+.dark
+    .fi-sidebar-item:not(.fi-sidebar-item-active)
+    > .fi-sidebar-item-btn:hover {
+    background-color: #25372c;
+}
+
+/* Cards, Sections, Stats & Tables */
+.fi-section,
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat {
+    background-color: #ffffff;
+    border: 1px solid #d5cfc4;
+    border-radius: 1rem;
+    box-shadow: 0 8px 24px -4px rgba(27, 28, 26, 0.05);
+}
+
+.fi-wi-stats-overview-stat {
+    border-color: rgba(197, 160, 89, 0.55);
+}
+
+.dark .fi-section,
+.dark .fi-ta-ctn,
+.dark .fi-wi-stats-overview-stat {
+    background-color: #222622;
+    border-color: #484b47;
+    box-shadow: none;
+}
+
+.fi-ta-header-ctn,
+.fi-ta-table thead {
+    background-color: #f5f2ec;
+}
+
+.dark .fi-ta-header-ctn,
+.dark .fi-ta-table thead {
+    background-color: #292d29;
+}
+
+/* Auth / Login Screen with Lipak Sabbe motif */
+.fi-simple-layout {
+    background-color: #faf8f5;
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            rgba(197, 160, 89, 0.05) 0px,
+            rgba(197, 160, 89, 0.05) 1px,
+            transparent 1px,
+            transparent 16px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(15, 81, 50, 0.035) 0px,
+            rgba(15, 81, 50, 0.035) 1px,
+            transparent 1px,
+            transparent 16px
+        );
+}
+
+.dark .fi-simple-layout {
+    background-color: #181a18;
+}
+
+.fi-simple-main {
+    background-color: #ffffff;
+    border: 1px solid #c5a059;
+    border-radius: 1rem;
+    box-shadow: 0 12px 32px -6px rgba(27, 28, 26, 0.08);
+}
+
+.dark .fi-simple-main {
+    background-color: #222622;
+    border-color: #775a19;
+}
+
+/* Dark mode input clarity */
+.dark .fi-input-wrp {
+    background-color: #1b1e1b;
+    --tw-ring-color: #6a706a;
+}
+
+.dark .fi-input-wrp:focus-within {
+    --tw-ring-color: #c5a059;
+}

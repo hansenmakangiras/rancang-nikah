@@ -2,12 +2,25 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-function Card({ className, ...props }: React.ComponentProps<"div">) {
+type CardVariant = "default" | "gold" | "soft"
+
+const cardVariantClasses: Record<CardVariant, string> = {
+  default: "bg-card text-card-foreground border-[#D5CFC4] dark:border-[#484B47]",
+  gold: "bg-card text-card-foreground border-[#C5A059] dark:border-[#775A19]",
+  soft: "bg-[#F5F2EC] text-[#1B1C1A] border-[#D5CFC4] dark:bg-[#202420] dark:text-[#F5F2EC] dark:border-[#484B47]",
+}
+
+function Card({
+  className,
+  variant = "default",
+  ...props
+}: React.ComponentProps<"div"> & { variant?: CardVariant }) {
   return (
     <div
       data-slot="card"
       className={cn(
-        "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm",
+        "flex flex-col gap-6 rounded-xl border py-6 shadow-2xs",
+        cardVariantClasses[variant],
         className
       )}
       {...props}

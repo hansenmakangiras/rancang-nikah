@@ -1,275 +1,716 @@
-<!DOCTYPE html><html lang="id"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RancangNikah — Kalkulator Katering &amp; Gubukan</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'deep-emerald': '#0F5132',
-        'champagne-gold': '#C5A059',
-        'rich-maroon': '#7A1C24',
-        'warm-ivory': '#FAF8F5',
-        'whatsapp-green': '#15803D',
-        'light-primary': '#0F5132',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#E6F0EB',
-        'light-on-primary-container': '#0A3622',
-        'light-secondary': '#775A19',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FFEFD7',
-        'light-on-secondary-container': '#412D00',
-        'light-tertiary': '#7A1C24',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#FFEDEC',
-        'light-on-tertiary-container': '#551E22',
-        'light-surface': '#FAF8F5',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F5F2EC',
-        'light-surface-container': '#EFECE4',
-        'light-surface-container-high': '#E8E4DA',
-        'light-on-surface': '#1B1C1A',
-        'light-on-surface-variant': '#4A4E4B',
-        'light-outline': '#737874',
-        'light-outline-variant': '#D5CFC4',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-success': '#15803D',
-        'light-on-success': '#FFFFFF',
-        'light-success-container': '#DCFCE7',
-        'light-on-success-container': '#14532D',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '64px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Playfair Display"', 'sans-serif'],
-        'headline': ['"Playfair Display"', 'sans-serif'],
-        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'mono': ['"JetBrains Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
-        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '240ms',
-        'surface-exit': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
-      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-  </style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>RancangNikah — Kalkulator Katering &amp; Gubukan</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script
+            id="tailwind-config"
+            data-stitch-original-src="ca8a528c75f0a257===../../tailwind.config.js"
+        >
+            /** @type {import('tailwindcss').Config} */
+            globalThis.tailwind = globalThis.tailwind || {};
+            globalThis.tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        colors: {
+                            'deep-emerald': '#0F5132',
+                            'champagne-gold': '#C5A059',
+                            'rich-maroon': '#7A1C24',
+                            'warm-ivory': '#FAF8F5',
+                            'whatsapp-green': '#15803D',
+                            'light-primary': '#0F5132',
+                            'light-on-primary': '#FFFFFF',
+                            'light-primary-container': '#E6F0EB',
+                            'light-on-primary-container': '#0A3622',
+                            'light-secondary': '#775A19',
+                            'light-on-secondary': '#FFFFFF',
+                            'light-secondary-container': '#FFEFD7',
+                            'light-on-secondary-container': '#412D00',
+                            'light-tertiary': '#7A1C24',
+                            'light-on-tertiary': '#FFFFFF',
+                            'light-tertiary-container': '#FFEDEC',
+                            'light-on-tertiary-container': '#551E22',
+                            'light-surface': '#FAF8F5',
+                            'light-surface-container-lowest': '#FFFFFF',
+                            'light-surface-container-low': '#F5F2EC',
+                            'light-surface-container': '#EFECE4',
+                            'light-surface-container-high': '#E8E4DA',
+                            'light-on-surface': '#1B1C1A',
+                            'light-on-surface-variant': '#4A4E4B',
+                            'light-outline': '#737874',
+                            'light-outline-variant': '#D5CFC4',
+                            'light-error': '#BA1A1A',
+                            'light-on-error': '#FFFFFF',
+                            'light-error-container': '#FFDAD6',
+                            'light-on-error-container': '#93000A',
+                            'light-success': '#15803D',
+                            'light-on-success': '#FFFFFF',
+                            'light-success-container': '#DCFCE7',
+                            'light-on-success-container': '#14532D',
+                        },
+                        borderRadius: {
+                            sm: '6px',
+                            DEFAULT: '8px',
+                            md: '12px',
+                            lg: '16px',
+                            xl: '24px',
+                            full: '9999px',
+                        },
+                        spacing: {
+                            'gutter-xs': '4px',
+                            'gutter-sm': '8px',
+                            'gutter-md': '16px',
+                            'gutter-lg': '24px',
+                            'gutter-xl': '32px',
+                            section: '64px',
+                            'page-margin': '24px',
+                        },
+                        fontFamily: {
+                            display: ['"Playfair Display"', 'sans-serif'],
+                            headline: ['"Playfair Display"', 'sans-serif'],
+                            title: ['"Plus Jakarta Sans"', 'sans-serif'],
+                            body: ['"Plus Jakarta Sans"', 'sans-serif'],
+                            label: ['"Plus Jakarta Sans"', 'sans-serif'],
+                            mono: ['"JetBrains Mono"', 'monospace'],
+                        },
+                        fontSize: {
+                            'display-lg': [
+                                '48px',
+                                {
+                                    lineHeight: '56px',
+                                    letterSpacing: '-0.5px',
+                                    fontWeight: '700',
+                                },
+                            ],
+                            'display-lg-mobile': [
+                                '32px',
+                                {
+                                    lineHeight: '40px',
+                                    letterSpacing: '-0.25px',
+                                    fontWeight: '700',
+                                },
+                            ],
+                            'display-md': [
+                                '36px',
+                                {
+                                    lineHeight: '44px',
+                                    letterSpacing: '-0.25px',
+                                    fontWeight: '700',
+                                },
+                            ],
+                            'display-md-mobile': [
+                                '28px',
+                                {
+                                    lineHeight: '36px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '700',
+                                },
+                            ],
+                            'headline-lg': [
+                                '34px',
+                                {
+                                    lineHeight: '42px',
+                                    letterSpacing: '-0.25px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'headline-lg-mobile': [
+                                '24px',
+                                {
+                                    lineHeight: '32px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'headline-md': [
+                                '24px',
+                                {
+                                    lineHeight: '32px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'headline-sm': [
+                                '20px',
+                                {
+                                    lineHeight: '28px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'title-lg': [
+                                '18px',
+                                {
+                                    lineHeight: '26px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'title-md': [
+                                '16px',
+                                {
+                                    lineHeight: '24px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'title-sm': [
+                                '14px',
+                                {
+                                    lineHeight: '20px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'body-lg': [
+                                '16px',
+                                {
+                                    lineHeight: '26px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '400',
+                                },
+                            ],
+                            'body-md': [
+                                '14px',
+                                {
+                                    lineHeight: '22px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '400',
+                                },
+                            ],
+                            'body-sm': [
+                                '12px',
+                                {
+                                    lineHeight: '18px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '400',
+                                },
+                            ],
+                            'label-lg': [
+                                '14px',
+                                {
+                                    lineHeight: '20px',
+                                    letterSpacing: '0.1px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'label-md': [
+                                '12px',
+                                {
+                                    lineHeight: '16px',
+                                    letterSpacing: '0.25px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'label-sm': [
+                                '11px',
+                                {
+                                    lineHeight: '16px',
+                                    letterSpacing: '0.25px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'mono-sm': [
+                                '12px',
+                                {
+                                    lineHeight: '18px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '500',
+                                },
+                            ],
+                        },
+                        transitionDuration: {
+                            'state-change': '150ms',
+                            'surface-enter': '240ms',
+                            'surface-exit': '150ms',
+                        },
+                        transitionDelay: {
+                            'state-change': '0ms',
+                            'surface-enter': '0ms',
+                            'surface-exit': '0ms',
+                        },
+                        transitionTimingFunction: {
+                            'state-change': 'ease-out',
+                            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                        },
+                    },
+                },
+            };
+            if (typeof module !== 'undefined')
+                module.exports = globalThis.tailwind.config;
+        </script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+            rel="stylesheet"
+        />
+        <style>
+            .material-symbols-outlined,
+            .material-symbols-rounded,
+            .material-symbols-sharp,
+            .material-icons {
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                line-height: 1 !important;
+                box-sizing: content-box;
+                overflow: hidden;
+                white-space: nowrap;
+                direction: ltr;
+                vertical-align: middle;
+            }
+            [hidden] {
+                display: none !important;
+            }
+        </style>
+    </head>
+    <body class="bg-light-surface text-light-on-surface font-body antialiased">
+        <div class="flex min-h-screen flex-col lg:flex-row">
+            <!-- Left Sidebar Navigation (Exact Shell Parity) -->
+            <aside
+                class="bg-light-surface-container-lowest border-light-outline-variant flex w-full shrink-0 flex-col justify-between border-b lg:min-h-screen lg:w-64 lg:border-r lg:border-b-0"
+            >
+                <div class="p-gutter-lg gap-gutter-lg flex flex-col">
+                    <div class="gap-gutter-sm flex items-center">
+                        <div
+                            class="bg-light-primary border-champagne-gold flex h-9 w-9 items-center justify-center rounded-md border"
+                        >
+                            <svg
+                                class="text-champagne-gold h-5 w-5"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 3L20 12L12 21L4 12L12 3Z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span
+                                data-design-text-token="headline-sm"
+                                class="font-headline text-headline-sm text-light-primary block leading-none"
+                                >RancangNikah</span
+                            >
+                            <span
+                                data-design-text-token="body-sm"
+                                class="font-body text-body-sm text-light-on-surface-variant"
+                                >Fajar &amp; Aisyah</span
+                            >
+                        </div>
+                    </div>
 
-    <!-- Left Sidebar Navigation (Exact Shell Parity) -->
-    <aside class="w-full lg:w-64 lg:min-h-[1024px] bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
-      <div class="p-gutter-lg flex flex-col gap-gutter-lg">
-        <div class="flex items-center gap-gutter-sm">
-          <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center border border-champagne-gold">
-            <svg class="w-5 h-5 text-champagne-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M12 3L20 12L12 21L4 12L12 3Z"></path>
-            </svg>
-          </div>
-          <div>
-            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary block leading-none">RancangNikah</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Fajar &amp; Aisyah</span>
-          </div>
+                    <nav aria-label="Menu Dasbor" class="flex flex-col gap-1">
+                        <a
+                            href="#ringkasan"
+                            class="text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg duration-state-change flex items-center gap-3 rounded-md px-3.5 py-2.5 transition-colors"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px]"
+                                aria-hidden="true"
+                                >dashboard</span
+                            >
+                            <span>Ringkasan</span>
+                        </a>
+                        <a
+                            href="#anggaran"
+                            class="text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg duration-state-change flex items-center gap-3 rounded-md px-3.5 py-2.5 transition-colors"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px]"
+                                aria-hidden="true"
+                                >account_balance_wallet</span
+                            >
+                            <span>Anggaran &amp; Kas</span>
+                        </a>
+                        <a
+                            href="#kalkulator"
+                            aria-current="page"
+                            class="bg-light-primary text-light-on-primary font-label text-label-lg flex items-center gap-3 rounded-md px-3.5 py-2.5 shadow-sm"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px]"
+                                style="font-variation-settings: &#39;FILL&#39; 1;"
+                                aria-hidden="true"
+                                >restaurant</span
+                            >
+                            <span>Kalkulator Dapur/Katering</span>
+                        </a>
+                        <a
+                            href="#rundown"
+                            class="text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg duration-state-change flex items-center gap-3 rounded-md px-3.5 py-2.5 transition-colors"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px]"
+                                aria-hidden="true"
+                                >event_note</span
+                            >
+                            <span>Rundown &amp; Teks MC</span>
+                        </a>
+                        <a
+                            href="#undangan"
+                            class="text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg duration-state-change flex items-center gap-3 rounded-md px-3.5 py-2.5 transition-colors"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px]"
+                                aria-hidden="true"
+                                >mail</span
+                            >
+                            <span>Undangan Cetak &amp; Digital</span>
+                        </a>
+                        <a
+                            href="#passolo"
+                            class="text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg duration-state-change flex items-center gap-3 rounded-md px-3.5 py-2.5 transition-colors"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[20px]"
+                                aria-hidden="true"
+                                >menu_book</span
+                            >
+                            <span>Buku Tamu / Passolo</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <div
+                    class="p-gutter-lg border-light-outline-variant hidden border-t lg:block"
+                >
+                    <div
+                        class="bg-light-surface-container-low border-champagne-gold/50 flex flex-col gap-1 rounded-md border p-3.5"
+                    >
+                        <span
+                            data-design-text-token="label-sm"
+                            class="font-label text-label-sm text-light-tertiary"
+                            >Konsep: Hybrid / Gedung</span
+                        >
+                        <span
+                            data-design-text-token="body-sm"
+                            class="font-body text-body-sm text-light-on-surface"
+                            >Sabtu, 14 Feb 2027</span
+                        >
+                        <span
+                            data-design-text-token="body-sm"
+                            class="font-body text-body-sm text-light-on-surface-variant"
+                            >Upperhills Hall, Makassar</span
+                        >
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Workspace -->
+            <main
+                class="p-gutter-lg lg:p-gutter-xl gap-gutter-xl flex flex-1 flex-col"
+            >
+                <header
+                    class="gap-gutter-md flex flex-col justify-between xl:flex-row xl:items-center"
+                >
+                    <div>
+                        <h1
+                            data-design-text-token="headline-lg"
+                            class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface"
+                        >
+                            Kalkulator Porsi Katering &amp; Gubukan (Gedung)
+                        </h1>
+                        <p
+                            data-design-text-token="body-md"
+                            class="font-body text-body-md text-light-on-surface-variant mt-1"
+                        >
+                            Bagi rasio porsi prasmanan utama dan
+                            pondokan/gubukan secara presisi untuk 300 tamu
+                            resepsi gedung.
+                        </p>
+                    </div>
+
+                    <div
+                        class="gap-gutter-sm flex shrink-0 flex-wrap items-center"
+                    >
+                        <button
+                            type="button"
+                            data-component-id="button-with-icon"
+                            data-component-type="button"
+                            data-component-variant="with-icon"
+                            class="bg-light-primary text-light-on-primary font-label hover:bg-light-on-primary-container duration-state-change inline-flex items-center justify-center gap-2 rounded px-4 py-2.5 shadow-sm transition-colors"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[18px]"
+                                aria-hidden="true"
+                                >picture_as_pdf</span
+                            >
+                            <span
+                                data-design-text-token="label-lg"
+                                class="text-label-lg"
+                                >Unduh Brief Vendor Katering</span
+                            >
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Ratio Split Control Card -->
+                <section
+                    class="bg-light-surface-container-lowest border-champagne-gold p-gutter-lg gap-gutter-lg grid grid-cols-1 items-center rounded-lg border shadow-sm md:grid-cols-3"
+                >
+                    <div class="flex flex-col gap-1">
+                        <span
+                            data-design-text-token="label-md"
+                            class="font-label text-label-md text-light-on-surface-variant"
+                            >Rasio Prasmanan vs. Gubukan</span
+                        >
+                        <p
+                            data-design-text-token="headline-md"
+                            class="font-headline text-headline-md text-light-primary tabular-nums"
+                        >
+                            80% Buffet : 120% Stall
+                        </p>
+                        <span
+                            data-design-text-token="body-sm"
+                            class="font-body text-body-sm text-light-on-surface-variant"
+                            >Standar aman resepsi gedung 300 tamu</span
+                        >
+                    </div>
+
+                    <div
+                        class="bg-light-surface-container-low border-light-outline-variant rounded-md border p-4"
+                    >
+                        <span
+                            class="font-label text-label-sm text-light-on-surface-variant block"
+                            >Prasmanan Utama (Buffet)</span
+                        >
+                        <p
+                            class="font-headline text-headline-sm text-light-on-surface mt-0.5 tabular-nums"
+                        >
+                            240 Porsi
+                        </p>
+                        <span
+                            class="font-body text-body-sm text-light-primary tabular-nums"
+                            >Rp 15.600.000 (@ Rp 65.000)</span
+                        >
+                    </div>
+
+                    <div
+                        class="bg-light-surface-container-low border-light-outline-variant rounded-md border p-4"
+                    >
+                        <span
+                            class="font-label text-label-sm text-light-on-surface-variant block"
+                            >Total Pondokan (3 Gubukan)</span
+                        >
+                        <p
+                            class="font-headline text-headline-sm text-light-on-surface mt-0.5 tabular-nums"
+                        >
+                            360 Porsi
+                        </p>
+                        <span
+                            class="font-body text-body-sm text-light-secondary tabular-nums"
+                            >Rp 11.400.000 (120 porsi / gubuk)</span
+                        >
+                    </div>
+                </section>
+
+                <!-- Catering Breakdown Table -->
+                <section
+                    class="bg-light-surface-container-lowest border-light-outline-variant p-gutter-lg gap-gutter-md flex flex-col rounded-lg border shadow-sm"
+                >
+                    <div
+                        class="flex flex-wrap items-center justify-between gap-2"
+                    >
+                        <h2
+                            data-design-text-token="headline-sm"
+                            class="font-headline text-headline-sm text-light-on-surface"
+                        >
+                            Rincian Paket Prasmanan &amp; Gubukan
+                        </h2>
+                        <span
+                            data-design-text-token="title-lg"
+                            class="font-title text-title-lg text-light-primary tabular-nums"
+                            >Total Katering: Rp 27.000.000</span
+                        >
+                    </div>
+
+                    <div
+                        class="border-light-outline-variant w-full overflow-x-auto rounded-md border"
+                    >
+                        <table class="w-full border-collapse text-left">
+                            <thead>
+                                <tr
+                                    class="bg-light-surface-container-low border-light-outline-variant border-b"
+                                >
+                                    <th
+                                        scope="col"
+                                        class="text-light-on-surface-variant px-4 py-3"
+                                    >
+                                        <span class="font-label text-label-md"
+                                            >Kategori</span
+                                        >
+                                    </th>
+                                    <th
+                                        scope="col"
+                                        class="text-light-on-surface-variant px-4 py-3"
+                                    >
+                                        <span class="font-label text-label-md"
+                                            >Menu / Paket</span
+                                        >
+                                    </th>
+                                    <th
+                                        scope="col"
+                                        class="text-light-on-surface-variant px-4 py-3 text-right"
+                                    >
+                                        <span class="font-label text-label-md"
+                                            >Jumlah Porsi</span
+                                        >
+                                    </th>
+                                    <th
+                                        scope="col"
+                                        class="text-light-on-surface-variant px-4 py-3 text-right"
+                                    >
+                                        <span class="font-label text-label-md"
+                                            >Harga / Porsi</span
+                                        >
+                                    </th>
+                                    <th
+                                        scope="col"
+                                        class="text-light-on-surface-variant px-4 py-3 text-right"
+                                    >
+                                        <span class="font-label text-label-md"
+                                            >Subtotal</span
+                                        >
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody
+                                class="divide-light-outline-variant divide-y"
+                            >
+                                <tr
+                                    class="hover:bg-light-surface-container-low/50"
+                                >
+                                    <td class="px-4 py-3.5">
+                                        <span
+                                            class="bg-light-primary-container text-light-on-primary-container font-label text-label-sm rounded-full px-2.5 py-0.5"
+                                            >Prasmanan</span
+                                        >
+                                    </td>
+                                    <td
+                                        class="text-light-on-surface px-4 py-3.5 font-medium"
+                                    >
+                                        Paket Nusantara Utama (Nasi, Toppalada,
+                                        Ayam, Sayur, Buah)
+                                    </td>
+                                    <td
+                                        class="px-4 py-3.5 text-right tabular-nums"
+                                    >
+                                        240 porsi
+                                    </td>
+                                    <td
+                                        class="px-4 py-3.5 text-right tabular-nums"
+                                    >
+                                        Rp 65.000
+                                    </td>
+                                    <td
+                                        class="text-light-primary px-4 py-3.5 text-right font-semibold tabular-nums"
+                                    >
+                                        Rp 15.600.000
+                                    </td>
+                                </tr>
+                                <tr
+                                    class="hover:bg-light-surface-container-low/50"
+                                >
+                                    <td class="px-4 py-3.5">
+                                        <span
+                                            class="bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm rounded-full px-2.5 py-0.5"
+                                            >Gubukan 1</span
+                                        >
+                                    </td>
+                                    <td
+                                        class="text-light-on-surface px-4 py-3.5 font-medium"
+                                    >
+                                        Coto Makassar &amp; Ketupat
+                                    </td>
+                                    <td
+                                        class="px-4 py-3.5 text-right tabular-nums"
+                                    >
+                                        120 porsi
+                                    </td>
+                                    <td
+                                        class="px-4 py-3.5 text-right tabular-nums"
+                                    >
+                                        Rp 35.000
+                                    </td>
+                                    <td
+                                        class="text-light-primary px-4 py-3.5 text-right font-semibold tabular-nums"
+                                    >
+                                        Rp 4.200.000
+                                    </td>
+                                </tr>
+                                <tr
+                                    class="hover:bg-light-surface-container-low/50"
+                                >
+                                    <td class="px-4 py-3.5">
+                                        <span
+                                            class="bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm rounded-full px-2.5 py-0.5"
+                                            >Gubukan 2</span
+                                        >
+                                    </td>
+                                    <td
+                                        class="text-light-on-surface px-4 py-3.5 font-medium"
+                                    >
+                                        Zuppa Soup &amp; Dimsum Ayam
+                                    </td>
+                                    <td
+                                        class="px-4 py-3.5 text-right tabular-nums"
+                                    >
+                                        120 porsi
+                                    </td>
+                                    <td
+                                        class="px-4 py-3.5 text-right tabular-nums"
+                                    >
+                                        Rp 32.000
+                                    </td>
+                                    <td
+                                        class="text-light-primary px-4 py-3.5 text-right font-semibold tabular-nums"
+                                    >
+                                        Rp 3.840.000
+                                    </td>
+                                </tr>
+                                <tr
+                                    class="hover:bg-light-surface-container-low/50"
+                                >
+                                    <td class="px-4 py-3.5">
+                                        <span
+                                            class="bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm rounded-full px-2.5 py-0.5"
+                                            >Gubukan 3</span
+                                        >
+                                    </td>
+                                    <td
+                                        class="text-light-on-surface px-4 py-3.5 font-medium"
+                                    >
+                                        Es Pisang Ijo &amp; Aneka Kue Bosara
+                                    </td>
+                                    <td
+                                        class="px-4 py-3.5 text-right tabular-nums"
+                                    >
+                                        120 porsi
+                                    </td>
+                                    <td
+                                        class="px-4 py-3.5 text-right tabular-nums"
+                                    >
+                                        Rp 28.000
+                                    </td>
+                                    <td
+                                        class="text-light-primary px-4 py-3.5 text-right font-semibold tabular-nums"
+                                    >
+                                        Rp 3.360.000
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
         </div>
-
-        <nav aria-label="Menu Dasbor" class="flex flex-col gap-1">
-          <a href="#ringkasan" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
-            <span>Ringkasan</span>
-          </a>
-          <a href="#anggaran" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
-            <span>Anggaran &amp; Kas</span>
-          </a>
-          <a href="#kalkulator" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">
-            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">restaurant</span>
-            <span>Kalkulator Dapur/Katering</span>
-          </a>
-          <a href="#rundown" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
-            <span>Rundown &amp; Teks MC</span>
-          </a>
-          <a href="#undangan" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
-            <span>Undangan Cetak &amp; Digital</span>
-          </a>
-          <a href="#passolo" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
-            <span>Buku Tamu / Passolo</span>
-          </a>
-        </nav>
-      </div>
-
-      <div class="p-gutter-lg border-t border-light-outline-variant hidden lg:block">
-        <div class="p-3.5 rounded-md bg-light-surface-container-low border border-champagne-gold/50 flex flex-col gap-1">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary">Konsep: Hybrid / Gedung</span>
-          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Sabtu, 14 Feb 2027</span>
-          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Upperhills Hall, Makassar</span>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main Workspace -->
-    <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl">
-
-      <header class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
-        <div>
-          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
-            Kalkulator Porsi Katering &amp; Gubukan (Gedung)
-          </h1>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1">
-            Bagi rasio porsi prasmanan utama dan pondokan/gubukan secara presisi untuk 300 tamu resepsi gedung.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
-          <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-on-primary-container transition-colors duration-state-change shadow-sm">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
-            <span data-design-text-token="label-lg" class="text-label-lg">Unduh Brief Vendor Katering</span>
-          </button>
-        </div>
-      </header>
-
-      <!-- Ratio Split Control Card -->
-      <section class="bg-light-surface-container-lowest border border-champagne-gold rounded-lg p-gutter-lg shadow-sm grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-center">
-        <div class="flex flex-col gap-1">
-          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Rasio Prasmanan vs. Gubukan</span>
-          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">80% Buffet : 120% Stall</p>
-          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Standar aman resepsi gedung 300 tamu</span>
-        </div>
-
-        <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant">
-          <span class="font-label text-label-sm text-light-on-surface-variant block">Prasmanan Utama (Buffet)</span>
-          <p class="font-headline text-headline-sm text-light-on-surface tabular-nums mt-0.5">240 Porsi</p>
-          <span class="font-body text-body-sm text-light-primary tabular-nums">Rp 15.600.000 (@ Rp 65.000)</span>
-        </div>
-
-        <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant">
-          <span class="font-label text-label-sm text-light-on-surface-variant block">Total Pondokan (3 Gubukan)</span>
-          <p class="font-headline text-headline-sm text-light-on-surface tabular-nums mt-0.5">360 Porsi</p>
-          <span class="font-body text-body-sm text-light-secondary tabular-nums">Rp 11.400.000 (120 porsi / gubuk)</span>
-        </div>
-      </section>
-
-      <!-- Catering Breakdown Table -->
-      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Rincian Paket Prasmanan &amp; Gubukan</h2>
-          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary tabular-nums">Total Katering: Rp 27.000.000</span>
-        </div>
-
-        <div class="w-full overflow-x-auto border border-light-outline-variant rounded-md">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
-                <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-label text-label-md">Kategori</span></th>
-                <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-label text-label-md">Menu / Paket</span></th>
-                <th scope="col" class="px-4 py-3 text-light-on-surface-variant text-right"><span class="font-label text-label-md">Jumlah Porsi</span></th>
-                <th scope="col" class="px-4 py-3 text-light-on-surface-variant text-right"><span class="font-label text-label-md">Harga / Porsi</span></th>
-                <th scope="col" class="px-4 py-3 text-light-on-surface-variant text-right"><span class="font-label text-label-md">Subtotal</span></th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-light-outline-variant">
-              <tr class="hover:bg-light-surface-container-low/50">
-                <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Prasmanan</span></td>
-                <td class="px-4 py-3.5 font-medium text-light-on-surface">Paket Nusantara Utama (Nasi, Toppalada, Ayam, Sayur, Buah)</td>
-                <td class="px-4 py-3.5 text-right tabular-nums">240 porsi</td>
-                <td class="px-4 py-3.5 text-right tabular-nums">Rp 65.000</td>
-                <td class="px-4 py-3.5 text-right tabular-nums text-light-primary font-semibold">Rp 15.600.000</td>
-              </tr>
-              <tr class="hover:bg-light-surface-container-low/50">
-                <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Gubukan 1</span></td>
-                <td class="px-4 py-3.5 font-medium text-light-on-surface">Coto Makassar &amp; Ketupat</td>
-                <td class="px-4 py-3.5 text-right tabular-nums">120 porsi</td>
-                <td class="px-4 py-3.5 text-right tabular-nums">Rp 35.000</td>
-                <td class="px-4 py-3.5 text-right tabular-nums text-light-primary font-semibold">Rp 4.200.000</td>
-              </tr>
-              <tr class="hover:bg-light-surface-container-low/50">
-                <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Gubukan 2</span></td>
-                <td class="px-4 py-3.5 font-medium text-light-on-surface">Zuppa Soup &amp; Dimsum Ayam</td>
-                <td class="px-4 py-3.5 text-right tabular-nums">120 porsi</td>
-                <td class="px-4 py-3.5 text-right tabular-nums">Rp 32.000</td>
-                <td class="px-4 py-3.5 text-right tabular-nums text-light-primary font-semibold">Rp 3.840.000</td>
-              </tr>
-              <tr class="hover:bg-light-surface-container-low/50">
-                <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Gubukan 3</span></td>
-                <td class="px-4 py-3.5 font-medium text-light-on-surface">Es Pisang Ijo &amp; Aneka Kue Bosara</td>
-                <td class="px-4 py-3.5 text-right tabular-nums">120 porsi</td>
-                <td class="px-4 py-3.5 text-right tabular-nums">Rp 28.000</td>
-                <td class="px-4 py-3.5 text-right tabular-nums text-light-primary font-semibold">Rp 3.360.000</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-  </div>
-
-
-</body></html>
+    </body>
+</html>

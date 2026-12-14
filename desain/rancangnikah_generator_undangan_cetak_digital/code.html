@@ -1,353 +1,823 @@
-<!DOCTYPE html><html lang="id"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RancangNikah — Generator Undangan Cetak &amp; Digital</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'deep-emerald': '#0F5132',
-        'champagne-gold': '#C5A059',
-        'rich-maroon': '#7A1C24',
-        'warm-ivory': '#FAF8F5',
-        'whatsapp-green': '#15803D',
-        'light-primary': '#0F5132',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#E6F0EB',
-        'light-on-primary-container': '#0A3622',
-        'light-secondary': '#775A19',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FFEFD7',
-        'light-on-secondary-container': '#412D00',
-        'light-tertiary': '#7A1C24',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#FFEDEC',
-        'light-on-tertiary-container': '#551E22',
-        'light-surface': '#FAF8F5',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F5F2EC',
-        'light-surface-container': '#EFECE4',
-        'light-surface-container-high': '#E8E4DA',
-        'light-on-surface': '#1B1C1A',
-        'light-on-surface-variant': '#4A4E4B',
-        'light-outline': '#737874',
-        'light-outline-variant': '#D5CFC4',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-success': '#15803D',
-        'light-on-success': '#FFFFFF',
-        'light-success-container': '#DCFCE7',
-        'light-on-success-container': '#14532D',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '64px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Playfair Display"', 'sans-serif'],
-        'headline': ['"Playfair Display"', 'sans-serif'],
-        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'mono': ['"JetBrains Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
-        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '240ms',
-        'surface-exit': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
-      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-    .silk-watermark {
-      background-image:
-        repeating-linear-gradient(45deg, rgba(197, 160, 89, 0.06) 0px, rgba(197, 160, 89, 0.06) 1px, transparent 1px, transparent 14px),
-        repeating-linear-gradient(-45deg, rgba(197, 160, 89, 0.06) 0px, rgba(197, 160, 89, 0.06) 1px, transparent 1px, transparent 14px);
-    }
-  </style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>RancangNikah — Generator Undangan Cetak &amp; Digital</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script
+            id="tailwind-config"
+            data-stitch-original-src="ca8a528c75f0a257===../../tailwind.config.js"
+        >
+            /** @type {import('tailwindcss').Config} */
+            globalThis.tailwind = globalThis.tailwind || {};
+            globalThis.tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        colors: {
+                            'deep-emerald': '#0F5132',
+                            'champagne-gold': '#C5A059',
+                            'rich-maroon': '#7A1C24',
+                            'warm-ivory': '#FAF8F5',
+                            'whatsapp-green': '#15803D',
+                            'light-primary': '#0F5132',
+                            'light-on-primary': '#FFFFFF',
+                            'light-primary-container': '#E6F0EB',
+                            'light-on-primary-container': '#0A3622',
+                            'light-secondary': '#775A19',
+                            'light-on-secondary': '#FFFFFF',
+                            'light-secondary-container': '#FFEFD7',
+                            'light-on-secondary-container': '#412D00',
+                            'light-tertiary': '#7A1C24',
+                            'light-on-tertiary': '#FFFFFF',
+                            'light-tertiary-container': '#FFEDEC',
+                            'light-on-tertiary-container': '#551E22',
+                            'light-surface': '#FAF8F5',
+                            'light-surface-container-lowest': '#FFFFFF',
+                            'light-surface-container-low': '#F5F2EC',
+                            'light-surface-container': '#EFECE4',
+                            'light-surface-container-high': '#E8E4DA',
+                            'light-on-surface': '#1B1C1A',
+                            'light-on-surface-variant': '#4A4E4B',
+                            'light-outline': '#737874',
+                            'light-outline-variant': '#D5CFC4',
+                            'light-error': '#BA1A1A',
+                            'light-on-error': '#FFFFFF',
+                            'light-error-container': '#FFDAD6',
+                            'light-on-error-container': '#93000A',
+                            'light-success': '#15803D',
+                            'light-on-success': '#FFFFFF',
+                            'light-success-container': '#DCFCE7',
+                            'light-on-success-container': '#14532D',
+                        },
+                        borderRadius: {
+                            sm: '6px',
+                            DEFAULT: '8px',
+                            md: '12px',
+                            lg: '16px',
+                            xl: '24px',
+                            full: '9999px',
+                        },
+                        spacing: {
+                            'gutter-xs': '4px',
+                            'gutter-sm': '8px',
+                            'gutter-md': '16px',
+                            'gutter-lg': '24px',
+                            'gutter-xl': '32px',
+                            section: '64px',
+                            'page-margin': '24px',
+                        },
+                        fontFamily: {
+                            display: ['"Playfair Display"', 'sans-serif'],
+                            headline: ['"Playfair Display"', 'sans-serif'],
+                            title: ['"Plus Jakarta Sans"', 'sans-serif'],
+                            body: ['"Plus Jakarta Sans"', 'sans-serif'],
+                            label: ['"Plus Jakarta Sans"', 'sans-serif'],
+                            mono: ['"JetBrains Mono"', 'monospace'],
+                        },
+                        fontSize: {
+                            'display-lg': [
+                                '48px',
+                                {
+                                    lineHeight: '56px',
+                                    letterSpacing: '-0.5px',
+                                    fontWeight: '700',
+                                },
+                            ],
+                            'display-lg-mobile': [
+                                '32px',
+                                {
+                                    lineHeight: '40px',
+                                    letterSpacing: '-0.25px',
+                                    fontWeight: '700',
+                                },
+                            ],
+                            'display-md': [
+                                '36px',
+                                {
+                                    lineHeight: '44px',
+                                    letterSpacing: '-0.25px',
+                                    fontWeight: '700',
+                                },
+                            ],
+                            'display-md-mobile': [
+                                '28px',
+                                {
+                                    lineHeight: '36px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '700',
+                                },
+                            ],
+                            'headline-lg': [
+                                '34px',
+                                {
+                                    lineHeight: '42px',
+                                    letterSpacing: '-0.25px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'headline-lg-mobile': [
+                                '24px',
+                                {
+                                    lineHeight: '32px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'headline-md': [
+                                '24px',
+                                {
+                                    lineHeight: '32px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'headline-sm': [
+                                '20px',
+                                {
+                                    lineHeight: '28px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'title-lg': [
+                                '18px',
+                                {
+                                    lineHeight: '26px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'title-md': [
+                                '16px',
+                                {
+                                    lineHeight: '24px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'title-sm': [
+                                '14px',
+                                {
+                                    lineHeight: '20px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'body-lg': [
+                                '16px',
+                                {
+                                    lineHeight: '26px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '400',
+                                },
+                            ],
+                            'body-md': [
+                                '14px',
+                                {
+                                    lineHeight: '22px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '400',
+                                },
+                            ],
+                            'body-sm': [
+                                '12px',
+                                {
+                                    lineHeight: '18px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '400',
+                                },
+                            ],
+                            'label-lg': [
+                                '14px',
+                                {
+                                    lineHeight: '20px',
+                                    letterSpacing: '0.1px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'label-md': [
+                                '12px',
+                                {
+                                    lineHeight: '16px',
+                                    letterSpacing: '0.25px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'label-sm': [
+                                '11px',
+                                {
+                                    lineHeight: '16px',
+                                    letterSpacing: '0.25px',
+                                    fontWeight: '600',
+                                },
+                            ],
+                            'mono-sm': [
+                                '12px',
+                                {
+                                    lineHeight: '18px',
+                                    letterSpacing: '0px',
+                                    fontWeight: '500',
+                                },
+                            ],
+                        },
+                        transitionDuration: {
+                            'state-change': '150ms',
+                            'surface-enter': '240ms',
+                            'surface-exit': '150ms',
+                        },
+                        transitionDelay: {
+                            'state-change': '0ms',
+                            'surface-enter': '0ms',
+                            'surface-exit': '0ms',
+                        },
+                        transitionTimingFunction: {
+                            'state-change': 'ease-out',
+                            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                        },
+                    },
+                },
+            };
+            if (typeof module !== 'undefined')
+                module.exports = globalThis.tailwind.config;
+        </script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+            rel="stylesheet"
+        />
+        <style>
+            .material-symbols-outlined,
+            .material-symbols-rounded,
+            .material-symbols-sharp,
+            .material-icons {
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                line-height: 1 !important;
+                box-sizing: content-box;
+                overflow: hidden;
+                white-space: nowrap;
+                direction: ltr;
+                vertical-align: middle;
+            }
+            [hidden] {
+                display: none !important;
+            }
+            .silk-watermark {
+                background-image:
+                    repeating-linear-gradient(
+                        45deg,
+                        rgba(197, 160, 89, 0.06) 0px,
+                        rgba(197, 160, 89, 0.06) 1px,
+                        transparent 1px,
+                        transparent 14px
+                    ),
+                    repeating-linear-gradient(
+                        -45deg,
+                        rgba(197, 160, 89, 0.06) 0px,
+                        rgba(197, 160, 89, 0.06) 1px,
+                        transparent 1px,
+                        transparent 14px
+                    );
+            }
+        </style>
+    </head>
+    <body class="bg-light-surface text-light-on-surface font-body antialiased">
+        <div class="flex min-h-screen flex-col">
+            <!-- Top Context Bar -->
+            <header
+                class="bg-light-surface-container-lowest border-light-outline-variant px-gutter-lg gap-gutter-md flex items-center justify-between border-b py-3.5"
+            >
+                <div class="gap-gutter-md flex items-center">
+                    <a
+                        href="#dasbor"
+                        class="text-light-on-surface-variant hover:text-light-primary font-label text-label-lg duration-state-change inline-flex items-center gap-1.5 transition-colors"
+                    >
+                        <span
+                            class="material-symbols-outlined text-[20px]"
+                            aria-hidden="true"
+                            >arrow_back</span
+                        >
+                        <span>Dasbor</span>
+                    </a>
+                    <div class="bg-light-outline-variant h-5 w-px"></div>
+                    <h1
+                        data-design-text-token="headline-sm"
+                        class="font-headline text-headline-sm text-light-on-surface"
+                    >
+                        Generator Undangan Cetak &amp; Digital
+                    </h1>
+                </div>
 
-    <!-- Top Context Bar -->
-    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-3.5 flex items-center justify-between gap-gutter-md">
-      <div class="flex items-center gap-gutter-md">
-        <a href="#dasbor" class="inline-flex items-center gap-1.5 text-light-on-surface-variant hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
-          <span>Dasbor</span>
-        </a>
-        <div class="h-5 w-px bg-light-outline-variant"></div>
-        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
-          Generator Undangan Cetak &amp; Digital
-        </h1>
-      </div>
+                <div class="gap-gutter-sm flex items-center">
+                    <span
+                        data-design-text-token="label-sm"
+                        class="bg-light-success-container text-light-on-success-container font-label text-label-sm hidden items-center gap-1.5 rounded-full px-3 py-1 sm:inline-flex"
+                    >
+                        <span
+                            class="material-symbols-outlined text-[14px]"
+                            aria-hidden="true"
+                            >check_circle</span
+                        >
+                        Siap Cetak 300 DPI
+                    </span>
+                </div>
+            </header>
 
-      <div class="flex items-center gap-gutter-sm">
-        <span data-design-text-token="label-sm" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">
-          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
-          Siap Cetak 300 DPI
-        </span>
-      </div>
-    </header>
+            <!-- Split-Screen Workspace -->
+            <main class="grid flex-1 grid-cols-1 lg:grid-cols-12">
+                <!-- Left Panel: Controls & Templates -->
+                <aside
+                    class="bg-light-surface-container-lowest border-light-outline-variant p-gutter-lg gap-gutter-lg flex flex-col border-b lg:col-span-4 lg:border-r lg:border-b-0"
+                >
+                    <!-- Mode Toggle: Versi Cetak vs Versi Digital -->
+                    <div class="flex flex-col gap-2">
+                        <span
+                            data-design-text-token="label-md"
+                            class="font-label text-label-md text-light-on-surface-variant"
+                            >Format Output Undangan</span
+                        >
+                        <div
+                            role="tablist"
+                            aria-label="Format Output"
+                            class="bg-light-surface-container-low border-light-outline-variant grid grid-cols-2 gap-1 rounded-md border p-1"
+                        >
+                            <button
+                                role="tab"
+                                type="button"
+                                aria-selected="true"
+                                class="mode-toggle bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center gap-1.5 rounded-sm px-3 py-2"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[16px]"
+                                    aria-hidden="true"
+                                    >print</span
+                                >
+                                <span>Versi Cetak (PDF)</span>
+                            </button>
+                            <button
+                                role="tab"
+                                type="button"
+                                aria-selected="false"
+                                class="mode-toggle text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md flex items-center justify-center gap-1.5 rounded-sm px-3 py-2"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[16px]"
+                                    aria-hidden="true"
+                                    >smartphone</span
+                                >
+                                <span>Versi Digital (Web)</span>
+                            </button>
+                        </div>
+                    </div>
 
-    <!-- Split-Screen Workspace -->
-    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Template Category Tabs -->
+                    <div class="flex flex-col gap-3">
+                        <span
+                            data-design-text-token="label-md"
+                            class="font-label text-label-md text-light-on-surface-variant"
+                            >Kategori Template</span
+                        >
+                        <div
+                            role="tablist"
+                            aria-label="Kategori Template"
+                            class="grid grid-cols-2 gap-2"
+                        >
+                            <button
+                                role="tab"
+                                type="button"
+                                aria-selected="true"
+                                class="cat-tab border-light-primary bg-light-primary-container/30 text-light-primary font-label text-label-sm rounded border-2 px-3 py-2 text-center"
+                            >
+                                Adat Bugis (Lipak Sabbe &amp; Lontara)
+                            </button>
+                            <button
+                                role="tab"
+                                type="button"
+                                aria-selected="false"
+                                class="cat-tab border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:border-champagne-gold font-label text-label-sm rounded border px-3 py-2 text-center"
+                            >
+                                Modern Minimalis
+                            </button>
+                        </div>
 
-      <!-- Left Panel: Controls & Templates -->
-      <aside class="lg:col-span-4 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+                        <!-- Thumbnail Grid of Invitation Designs -->
+                        <div class="gap-gutter-sm grid grid-cols-2 pt-1">
+                            <button
+                                type="button"
+                                class="tpl-thumb border-champagne-gold bg-light-surface-container-low flex flex-col gap-1.5 rounded-md border-2 p-2 text-left"
+                            >
+                                <div
+                                    class="bg-light-surface border-champagne-gold/70 silk-watermark flex h-24 w-full flex-col items-center justify-center rounded-sm border p-2 text-center"
+                                >
+                                    <span
+                                        class="font-headline text-light-primary text-[11px] font-semibold"
+                                        >Fajar &amp; Aisyah</span
+                                    >
+                                    <span
+                                        class="text-light-secondary mt-0.5 text-[9px]"
+                                        >Sutera Emas</span
+                                    >
+                                </div>
+                                <span
+                                    data-design-text-token="label-sm"
+                                    class="font-label text-label-sm text-light-on-surface"
+                                    >Lipak Sabbe Zamrud</span
+                                >
+                            </button>
 
-        <!-- Mode Toggle: Versi Cetak vs Versi Digital -->
-        <div class="flex flex-col gap-2">
-          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Format Output Undangan</span>
-          <div role="tablist" aria-label="Format Output" class="grid grid-cols-2 p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant gap-1">
-            <button role="tab" type="button" aria-selected="true" class="mode-toggle flex items-center justify-center gap-1.5 py-2 px-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">print</span>
-              <span>Versi Cetak (PDF)</span>
-            </button>
-            <button role="tab" type="button" aria-selected="false" class="mode-toggle flex items-center justify-center gap-1.5 py-2 px-3 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">smartphone</span>
-              <span>Versi Digital (Web)</span>
-            </button>
-          </div>
-        </div>
+                            <button
+                                type="button"
+                                class="tpl-thumb border-light-outline-variant hover:border-champagne-gold bg-light-surface-container-lowest flex flex-col gap-1.5 rounded-md border p-2 text-left"
+                            >
+                                <div
+                                    class="bg-light-tertiary-container/40 border-light-tertiary/40 flex h-24 w-full flex-col items-center justify-center rounded-sm border p-2 text-center"
+                                >
+                                    <span
+                                        class="font-headline text-light-tertiary text-[11px] font-semibold"
+                                        >Fajar &amp; Aisyah</span
+                                    >
+                                    <span
+                                        class="text-light-on-tertiary-container mt-0.5 text-[9px]"
+                                        >Marun Klasik</span
+                                    >
+                                </div>
+                                <span
+                                    data-design-text-token="label-sm"
+                                    class="font-label text-label-sm text-light-on-surface-variant"
+                                    >Lontara Marun</span
+                                >
+                            </button>
+                        </div>
+                    </div>
 
-        <!-- Template Category Tabs -->
-        <div class="flex flex-col gap-3">
-          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Kategori Template</span>
-          <div role="tablist" aria-label="Kategori Template" class="grid grid-cols-2 gap-2">
-            <button role="tab" type="button" aria-selected="true" class="cat-tab py-2 px-3 rounded border-2 border-light-primary bg-light-primary-container/30 text-light-primary font-label text-label-sm text-center">
-              Adat Bugis (Lipak Sabbe &amp; Lontara)
-            </button>
-            <button role="tab" type="button" aria-selected="false" class="cat-tab py-2 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:border-champagne-gold font-label text-label-sm text-center">
-              Modern Minimalis
-            </button>
-          </div>
+                    <!-- Paper Layout Selector for Print -->
+                    <div class="flex flex-col gap-2">
+                        <span
+                            data-design-text-token="label-md"
+                            class="font-label text-label-md text-light-on-surface-variant"
+                            >Tata Letak Kertas Cetak</span
+                        >
+                        <div
+                            class="flex flex-col gap-2"
+                            role="radiogroup"
+                            aria-label="Tata Letak Kertas"
+                        >
+                            <label
+                                class="border-light-outline-variant hover:border-champagne-gold flex cursor-pointer items-start gap-2.5 rounded-md border p-3"
+                            >
+                                <input
+                                    type="radio"
+                                    name="paper_layout"
+                                    value="a5"
+                                    class="text-light-primary focus:ring-champagne-gold mt-0.5"
+                                />
+                                <div>
+                                    <span
+                                        data-design-text-token="title-sm"
+                                        class="font-title text-title-sm text-light-on-surface block"
+                                        >Single Card (A5)</span
+                                    >
+                                    <span
+                                        data-design-text-token="body-sm"
+                                        class="font-body text-body-sm text-light-on-surface-variant"
+                                        >1 undangan per lembar A5 standar.</span
+                                    >
+                                </div>
+                            </label>
+                            <label
+                                class="border-light-primary bg-light-primary-container/25 flex cursor-pointer items-start gap-2.5 rounded-md border-2 p-3"
+                            >
+                                <input
+                                    type="radio"
+                                    name="paper_layout"
+                                    value="a4-2up"
+                                    checked
+                                    class="text-light-primary focus:ring-champagne-gold mt-0.5"
+                                />
+                                <div>
+                                    <span
+                                        data-design-text-token="title-sm"
+                                        class="font-title text-title-sm text-light-primary block"
+                                        >Hemat Kertas: 2-Up dalam 1 Lembar
+                                        A4</span
+                                    >
+                                    <span
+                                        data-design-text-token="body-sm"
+                                        class="font-body text-body-sm text-light-on-surface-variant"
+                                        >Dengan garis potong (crop marks) siap
+                                        cetak.</span
+                                    >
+                                </div>
+                            </label>
+                        </div>
+                    </div>
 
-          <!-- Thumbnail Grid of Invitation Designs -->
-          <div class="grid grid-cols-2 gap-gutter-sm pt-1">
-            <button type="button" class="tpl-thumb p-2 rounded-md border-2 border-champagne-gold bg-light-surface-container-low flex flex-col gap-1.5 text-left">
-              <div class="w-full h-24 rounded-sm bg-light-surface border border-champagne-gold/70 p-2 flex flex-col items-center justify-center text-center silk-watermark">
-                <span class="font-headline text-[11px] text-light-primary font-semibold">Fajar &amp; Aisyah</span>
-                <span class="text-[9px] text-light-secondary mt-0.5">Sutera Emas</span>
-              </div>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Lipak Sabbe Zamrud</span>
-            </button>
-
-            <button type="button" class="tpl-thumb p-2 rounded-md border border-light-outline-variant hover:border-champagne-gold bg-light-surface-container-lowest flex flex-col gap-1.5 text-left">
-              <div class="w-full h-24 rounded-sm bg-light-tertiary-container/40 border border-light-tertiary/40 p-2 flex flex-col items-center justify-center text-center">
-                <span class="font-headline text-[11px] text-light-tertiary font-semibold">Fajar &amp; Aisyah</span>
-                <span class="text-[9px] text-light-on-tertiary-container mt-0.5">Marun Klasik</span>
-              </div>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Lontara Marun</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Paper Layout Selector for Print -->
-        <div class="flex flex-col gap-2">
-          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Tata Letak Kertas Cetak</span>
-          <div class="flex flex-col gap-2" role="radiogroup" aria-label="Tata Letak Kertas">
-            <label class="flex items-start gap-2.5 p-3 rounded-md border border-light-outline-variant hover:border-champagne-gold cursor-pointer">
-              <input type="radio" name="paper_layout" value="a5" class="mt-0.5 text-light-primary focus:ring-champagne-gold">
-              <div>
-                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface block">Single Card (A5)</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">1 undangan per lembar A5 standar.</span>
-              </div>
-            </label>
-            <label class="flex items-start gap-2.5 p-3 rounded-md border-2 border-light-primary bg-light-primary-container/25 cursor-pointer">
-              <input type="radio" name="paper_layout" value="a4-2up" checked class="mt-0.5 text-light-primary focus:ring-champagne-gold">
-              <div>
-                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-primary block">Hemat Kertas: 2-Up dalam 1 Lembar A4</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dengan garis potong (crop marks) siap cetak.</span>
-              </div>
-            </label>
-          </div>
-        </div>
-
-        <!-- Quick Edit Accordion -->
-        <div class="border border-light-outline-variant rounded-md divide-y divide-light-outline-variant">
-          <details open class="group p-3.5">
-            <summary class="flex items-center justify-between cursor-pointer font-label text-label-lg text-light-on-surface list-none">
-              <span>Daftar Turut Mengundang</span>
-              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
-            </summary>
-            <div class="mt-3 flex flex-col gap-2">
-              <textarea rows="3" class="w-full rounded border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">H. Andi Mappanyukki (Paman)
+                    <!-- Quick Edit Accordion -->
+                    <div
+                        class="border-light-outline-variant divide-light-outline-variant divide-y rounded-md border"
+                    >
+                        <details open class="group p-3.5">
+                            <summary
+                                class="font-label text-label-lg text-light-on-surface flex cursor-pointer list-none items-center justify-between"
+                            >
+                                <span>Daftar Turut Mengundang</span>
+                                <span
+                                    class="material-symbols-outlined text-light-on-surface-variant text-[18px]"
+                                    aria-hidden="true"
+                                    >expand_more</span
+                                >
+                            </summary>
+                            <div class="mt-3 flex flex-col gap-2">
+                                <textarea
+                                    rows="3"
+                                    class="border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary w-full rounded"
+                                >
+H. Andi Mappanyukki (Paman)
 Drs. H. Syamsuddin, M.Si.
 Keluarga Besar Bone &amp; Gowa</textarea>
-            </div>
-          </details>
+                            </div>
+                        </details>
 
-          <details class="group p-3.5">
-            <summary class="flex items-center justify-between cursor-pointer font-label text-label-lg text-light-on-surface list-none">
-              <span>Tautan Google Maps (QR Code)</span>
-              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
-            </summary>
-            <div class="mt-3">
-              <input type="url" value="https://maps.app.goo.gl/UpperhillsMakassar" class="w-full rounded border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
-            </div>
-          </details>
+                        <details class="group p-3.5">
+                            <summary
+                                class="font-label text-label-lg text-light-on-surface flex cursor-pointer list-none items-center justify-between"
+                            >
+                                <span>Tautan Google Maps (QR Code)</span>
+                                <span
+                                    class="material-symbols-outlined text-light-on-surface-variant text-[18px]"
+                                    aria-hidden="true"
+                                    >expand_more</span
+                                >
+                            </summary>
+                            <div class="mt-3">
+                                <input
+                                    type="url"
+                                    value="https://maps.app.goo.gl/UpperhillsMakassar"
+                                    class="border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary w-full rounded"
+                                />
+                            </div>
+                        </details>
+                    </div>
+                </aside>
+
+                <!-- Right Panel: Live Print-Ready Preview Canvas -->
+                <section
+                    class="bg-light-surface-container p-gutter-lg lg:p-gutter-xl gap-gutter-lg relative flex flex-col lg:col-span-8"
+                >
+                    <!-- Top Right Floating Primary CTA + Paper Metadata -->
+                    <div
+                        class="gap-gutter-md flex flex-wrap items-center justify-between"
+                    >
+                        <div
+                            class="text-light-on-surface-variant flex items-center gap-2"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[18px]"
+                                aria-hidden="true"
+                                >description</span
+                            >
+                            <span
+                                data-design-text-token="label-md"
+                                class="font-label text-label-md"
+                                >Pratinjau Kertas A4 Lanskap (297 × 210 mm) —
+                                2-Up Siap Potong</span
+                            >
+                        </div>
+
+                        <button
+                            type="button"
+                            data-component-id="button-with-icon"
+                            data-component-type="button"
+                            data-component-variant="with-icon"
+                            class="bg-light-primary text-light-on-primary font-label hover:bg-light-on-primary-container duration-state-change inline-flex items-center justify-center gap-2 rounded px-5 py-2.5 shadow-md transition-colors"
+                        >
+                            <span
+                                class="material-symbols-outlined text-[18px]"
+                                aria-hidden="true"
+                                >download</span
+                            >
+                            <span
+                                data-design-text-token="label-lg"
+                                class="text-label-lg"
+                                >Unduh PDF Siap Cetak (300 DPI)</span
+                            >
+                        </button>
+                    </div>
+
+                    <!-- Realistic A4 Paper Sheet Preview -->
+                    <div
+                        class="bg-light-surface-container-lowest border-light-outline-variant relative mx-auto w-full max-w-4xl border p-6 shadow-xl sm:p-8"
+                    >
+                        <!-- Outer Crop Marks -->
+                        <div
+                            class="relative grid grid-cols-1 gap-6 md:grid-cols-2"
+                        >
+                            <!-- Center Dashed Cut Line (Garis Potong) -->
+                            <div
+                                class="border-light-outline absolute top-0 bottom-0 left-1/2 hidden -translate-x-1/2 border-l-2 border-dashed md:block"
+                                aria-hidden="true"
+                            ></div>
+                            <span
+                                class="bg-light-surface-container-low border-light-outline-variant text-light-on-surface-variant absolute -top-4 left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded border px-2 py-0.5 font-mono text-[10px] md:inline-flex"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[12px]"
+                                    aria-hidden="true"
+                                    >content_cut</span
+                                >
+                                GARIS POTONG
+                            </span>
+
+                            <!-- Invitation Card 1 (Left Half of A4) -->
+                            <article
+                                class="border-champagne-gold bg-light-surface silk-watermark relative flex flex-col justify-between gap-4 border p-5"
+                            >
+                                <!-- Ornamental Gold Corner Frame -->
+                                <div
+                                    class="border-champagne-gold/60 bg-light-surface-container-lowest/90 flex flex-col items-center gap-3 border p-4 text-center"
+                                >
+                                    <span
+                                        data-design-text-token="label-sm"
+                                        class="font-label text-label-sm text-light-secondary tracking-widest uppercase"
+                                        >Walimatul Ursy</span
+                                    >
+
+                                    <div class="flex flex-col gap-0.5">
+                                        <h2
+                                            class="text-headline-md text-light-primary font-display"
+                                        >
+                                            Andi Fajar
+                                        </h2>
+                                        <span
+                                            class="font-headline text-title-sm text-light-secondary italic"
+                                            >&amp;</span
+                                        >
+                                        <h2
+                                            class="text-headline-md text-light-primary font-display"
+                                        >
+                                            Sitti Aisyah
+                                        </h2>
+                                    </div>
+
+                                    <div
+                                        class="bg-champagne-gold h-px w-16"
+                                    ></div>
+
+                                    <div class="flex flex-col gap-1">
+                                        <p
+                                            data-design-text-token="label-md"
+                                            class="font-label text-label-md text-light-on-surface"
+                                        >
+                                            Sabtu, 14 Februari 2027
+                                        </p>
+                                        <p
+                                            data-design-text-token="body-sm"
+                                            class="font-body text-body-sm text-light-on-surface-variant"
+                                        >
+                                            Pukul 11.00 WITA – Selesai
+                                        </p>
+                                        <p
+                                            data-design-text-token="body-sm"
+                                            class="font-body text-body-sm text-light-on-surface font-medium"
+                                        >
+                                            Upperhills Convention Hall, Makassar
+                                        </p>
+                                    </div>
+
+                                    <div
+                                        class="border-light-outline-variant flex w-full items-center justify-between gap-3 border-t pt-2 text-left"
+                                    >
+                                        <div class="flex-1">
+                                            <span
+                                                data-design-text-token="label-sm"
+                                                class="font-label text-label-sm text-light-tertiary block"
+                                                >Turut Mengundang:</span
+                                            >
+                                            <span
+                                                class="font-body text-light-on-surface-variant block text-[11px] leading-tight"
+                                                >H. Andi Mappanyukki &amp;
+                                                Keluarga Besar Bone – Gowa</span
+                                            >
+                                        </div>
+                                        <!-- Inline SVG QR Code -->
+                                        <div
+                                            class="bg-light-surface-container-lowest border-light-outline-variant shrink-0 rounded-sm border p-1"
+                                            aria-label="QR Code Lokasi"
+                                        >
+                                            <svg
+                                                class="text-light-on-surface h-12 w-12"
+                                                viewBox="0 0 36 36"
+                                                fill="currentColor"
+                                                aria-hidden="true"
+                                            >
+                                                <path
+                                                    d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zM24 2h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zM14 4h4v2h-4V4zm6 0h2v4h-2V4zm-6 4h2v4h-2V8zm4 2h4v2h-4v-2zM14 14h6v2h-6v-2zm8 0h4v4h-4v-4zm6 0h4v2h-4v-2zM4 14h4v4H4v-4zm6 2h2v4h-2v-4zM14 20h4v4h-4v-4zm6 2h4v2h-4v-2zm6-2h6v4h-6v-4zM14 26h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h4v4h-4v-4zm6 4h2v4h-2v-4z"
+                                                ></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Invitation Card 2 (Right Half of A4 — 2-Up Duplicate) -->
+                            <article
+                                class="border-champagne-gold bg-light-surface silk-watermark relative flex flex-col justify-between gap-4 border p-5"
+                            >
+                                <div
+                                    class="border-champagne-gold/60 bg-light-surface-container-lowest/90 flex flex-col items-center gap-3 border p-4 text-center"
+                                >
+                                    <span
+                                        data-design-text-token="label-sm"
+                                        class="font-label text-label-sm text-light-secondary tracking-widest uppercase"
+                                        >Walimatul Ursy</span
+                                    >
+
+                                    <div class="flex flex-col gap-0.5">
+                                        <h2
+                                            class="text-headline-md text-light-primary font-display"
+                                        >
+                                            Andi Fajar
+                                        </h2>
+                                        <span
+                                            class="font-headline text-title-sm text-light-secondary italic"
+                                            >&amp;</span
+                                        >
+                                        <h2
+                                            class="text-headline-md text-light-primary font-display"
+                                        >
+                                            Sitti Aisyah
+                                        </h2>
+                                    </div>
+
+                                    <div
+                                        class="bg-champagne-gold h-px w-16"
+                                    ></div>
+
+                                    <div class="flex flex-col gap-1">
+                                        <p
+                                            data-design-text-token="label-md"
+                                            class="font-label text-label-md text-light-on-surface"
+                                        >
+                                            Sabtu, 14 Februari 2027
+                                        </p>
+                                        <p
+                                            data-design-text-token="body-sm"
+                                            class="font-body text-body-sm text-light-on-surface-variant"
+                                        >
+                                            Pukul 11.00 WITA – Selesai
+                                        </p>
+                                        <p
+                                            data-design-text-token="body-sm"
+                                            class="font-body text-body-sm text-light-on-surface font-medium"
+                                        >
+                                            Upperhills Convention Hall, Makassar
+                                        </p>
+                                    </div>
+
+                                    <div
+                                        class="border-light-outline-variant flex w-full items-center justify-between gap-3 border-t pt-2 text-left"
+                                    >
+                                        <div class="flex-1">
+                                            <span
+                                                data-design-text-token="label-sm"
+                                                class="font-label text-label-sm text-light-tertiary block"
+                                                >Turut Mengundang:</span
+                                            >
+                                            <span
+                                                class="font-body text-light-on-surface-variant block text-[11px] leading-tight"
+                                                >H. Andi Mappanyukki &amp;
+                                                Keluarga Besar Bone – Gowa</span
+                                            >
+                                        </div>
+                                        <div
+                                            class="bg-light-surface-container-lowest border-light-outline-variant shrink-0 rounded-sm border p-1"
+                                            aria-label="QR Code Lokasi"
+                                        >
+                                            <svg
+                                                class="text-light-on-surface h-12 w-12"
+                                                viewBox="0 0 36 36"
+                                                fill="currentColor"
+                                                aria-hidden="true"
+                                            >
+                                                <path
+                                                    d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zM24 2h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zM14 4h4v2h-4V4zm6 0h2v4h-2V4zm-6 4h2v4h-2V8zm4 2h4v2h-4v-2zM14 14h6v2h-6v-2zm8 0h4v4h-4v-4zm6 0h4v2h-4v-2zM4 14h4v4H4v-4zm6 2h2v4h-2v-4zM14 20h4v4h-4v-4zm6 2h4v2h-4v-2zm6-2h6v4h-6v-4zM14 26h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h4v4h-4v-4zm6 4h2v4h-2v-4z"
+                                                ></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+            </main>
         </div>
-      </aside>
-
-      <!-- Right Panel: Live Print-Ready Preview Canvas -->
-      <section class="lg:col-span-8 bg-light-surface-container p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg relative">
-
-        <!-- Top Right Floating Primary CTA + Paper Metadata -->
-        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
-          <div class="flex items-center gap-2 text-light-on-surface-variant">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
-            <span data-design-text-token="label-md" class="font-label text-label-md">Pratinjau Kertas A4 Lanskap (297 × 210 mm) — 2-Up Siap Potong</span>
-          </div>
-
-          <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-on-primary-container transition-colors duration-state-change shadow-md">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
-            <span data-design-text-token="label-lg" class="text-label-lg">Unduh PDF Siap Cetak (300 DPI)</span>
-          </button>
-        </div>
-
-        <!-- Realistic A4 Paper Sheet Preview -->
-        <div class="w-full max-w-4xl mx-auto bg-light-surface-container-lowest shadow-xl border border-light-outline-variant p-6 sm:p-8 relative">
-          <!-- Outer Crop Marks -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
-            <!-- Center Dashed Cut Line (Garis Potong) -->
-            <div class="hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 border-l-2 border-dashed border-light-outline" aria-hidden="true"></div>
-            <span class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-mono text-[10px] absolute -top-4 left-1/2 -translate-x-1/2">
-              <span class="material-symbols-outlined text-[12px]" aria-hidden="true">content_cut</span>
-              GARIS POTONG
-            </span>
-
-            <!-- Invitation Card 1 (Left Half of A4) -->
-            <article class="border border-champagne-gold p-5 bg-light-surface silk-watermark flex flex-col justify-between gap-4 relative">
-              <!-- Ornamental Gold Corner Frame -->
-              <div class="border border-champagne-gold/60 p-4 flex flex-col items-center text-center gap-3 bg-light-surface-container-lowest/90">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm tracking-widest uppercase text-light-secondary">Walimatul Ursy</span>
-
-                <div class="flex flex-col gap-0.5">
-                  <h2 class="font-display text-headline-md text-light-primary">Andi Fajar</h2>
-                  <span class="font-headline text-title-sm italic text-light-secondary">&amp;</span>
-                  <h2 class="font-display text-headline-md text-light-primary">Sitti Aisyah</h2>
-                </div>
-
-                <div class="w-16 h-px bg-champagne-gold"></div>
-
-                <div class="flex flex-col gap-1">
-                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Sabtu, 14 Februari 2027</p>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pukul 11.00 WITA – Selesai</p>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface font-medium">Upperhills Convention Hall, Makassar</p>
-                </div>
-
-                <div class="pt-2 border-t border-light-outline-variant w-full flex items-center justify-between gap-3 text-left">
-                  <div class="flex-1">
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary block">Turut Mengundang:</span>
-                    <span class="font-body text-[11px] leading-tight text-light-on-surface-variant block">H. Andi Mappanyukki &amp; Keluarga Besar Bone – Gowa</span>
-                  </div>
-                  <!-- Inline SVG QR Code -->
-                  <div class="p-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm shrink-0" aria-label="QR Code Lokasi">
-                    <svg class="w-12 h-12 text-light-on-surface" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
-                      <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zM24 2h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zM14 4h4v2h-4V4zm6 0h2v4h-2V4zm-6 4h2v4h-2V8zm4 2h4v2h-4v-2zM14 14h6v2h-6v-2zm8 0h4v4h-4v-4zm6 0h4v2h-4v-2zM4 14h4v4H4v-4zm6 2h2v4h-2v-4zM14 20h4v4h-4v-4zm6 2h4v2h-4v-2zm6-2h6v4h-6v-4zM14 26h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h4v4h-4v-4zm6 4h2v4h-2v-4z"></path>
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Invitation Card 2 (Right Half of A4 — 2-Up Duplicate) -->
-            <article class="border border-champagne-gold p-5 bg-light-surface silk-watermark flex flex-col justify-between gap-4 relative">
-              <div class="border border-champagne-gold/60 p-4 flex flex-col items-center text-center gap-3 bg-light-surface-container-lowest/90">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm tracking-widest uppercase text-light-secondary">Walimatul Ursy</span>
-
-                <div class="flex flex-col gap-0.5">
-                  <h2 class="font-display text-headline-md text-light-primary">Andi Fajar</h2>
-                  <span class="font-headline text-title-sm italic text-light-secondary">&amp;</span>
-                  <h2 class="font-display text-headline-md text-light-primary">Sitti Aisyah</h2>
-                </div>
-
-                <div class="w-16 h-px bg-champagne-gold"></div>
-
-                <div class="flex flex-col gap-1">
-                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Sabtu, 14 Februari 2027</p>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pukul 11.00 WITA – Selesai</p>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface font-medium">Upperhills Convention Hall, Makassar</p>
-                </div>
-
-                <div class="pt-2 border-t border-light-outline-variant w-full flex items-center justify-between gap-3 text-left">
-                  <div class="flex-1">
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary block">Turut Mengundang:</span>
-                    <span class="font-body text-[11px] leading-tight text-light-on-surface-variant block">H. Andi Mappanyukki &amp; Keluarga Besar Bone – Gowa</span>
-                  </div>
-                  <div class="p-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm shrink-0" aria-label="QR Code Lokasi">
-                    <svg class="w-12 h-12 text-light-on-surface" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
-                      <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zM24 2h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zM14 4h4v2h-4V4zm6 0h2v4h-2V4zm-6 4h2v4h-2V8zm4 2h4v2h-4v-2zM14 14h6v2h-6v-2zm8 0h4v4h-4v-4zm6 0h4v2h-4v-2zM4 14h4v4H4v-4zm6 2h2v4h-2v-4zM14 20h4v4h-4v-4zm6 2h4v2h-4v-2zm6-2h6v4h-6v-4zM14 26h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h4v4h-4v-4zm6 4h2v4h-2v-4z"></path>
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-
-</body></html>
+    </body>
+</html>
